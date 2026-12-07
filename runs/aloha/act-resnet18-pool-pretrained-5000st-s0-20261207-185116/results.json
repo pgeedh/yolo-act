@@ -1,0 +1,88 @@
+{
+  "head": "act",
+  "encoder": "resnet18",
+  "pretrained": true,
+  "readout": "pool",
+  "seed": 0,
+  "steps": 5000,
+  "batch": 8,
+  "device": "mps",
+  "params": {
+    "total": 22510478,
+    "encoder": 11176512,
+    "rest": 11333966
+  },
+  "train_seconds": 940.5,
+  "final_train_loss": 0.17130039632320404,
+  "eval": {
+    "episodes": 10,
+    "success_rate": 0.2,
+    "mean_max_reward": 0.9,
+    "per_episode": [
+      {
+        "episode": 0,
+        "max_reward": 0.0,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "episode": 1,
+        "max_reward": 0.0,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "episode": 2,
+        "max_reward": 0.0,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "episode": 3,
+        "max_reward": 0.0,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "episode": 4,
+        "max_reward": 4.0,
+        "success": true,
+        "steps": 287
+      },
+      {
+        "episode": 5,
+        "max_reward": 0.0,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "episode": 6,
+        "max_reward": 0.0,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "episode": 7,
+        "max_reward": 4.0,
+        "success": true,
+        "steps": 293
+      },
+      {
+        "episode": 8,
+        "max_reward": 1.0,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "episode": 9,
+        "max_reward": 0.0,
+        "success": false,
+        "steps": 400
+      }
+    ],
+    "query_every": 1,
+    "flow_steps": 4,
+    "seed": 1000,
+    "mujoco": "4.0.1"
+  }
+}

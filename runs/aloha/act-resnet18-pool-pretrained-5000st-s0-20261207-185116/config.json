@@ -1,0 +1,55 @@
+{
+  "model": {
+    "encoder": "resnet18",
+    "pretrained_encoder": true,
+    "freeze_encoder": false,
+    "freeze_bn": true,
+    "pool": [
+      8,
+      4,
+      2
+    ],
+    "num_cams": 1,
+    "image_size": 224,
+    "image_hw": [
+      192,
+      256
+    ],
+    "dim": 256,
+    "heads": 8,
+    "ctx_layers": 2,
+    "dec_layers": 4,
+    "state_dim": 14,
+    "action_dim": 14,
+    "horizon": 100,
+    "head": "act",
+    "readout": "pool",
+    "keypoints": 32,
+    "latent_dim": 32,
+    "kl_weight": 10.0,
+    "vocab": 4096,
+    "max_words": 16,
+    "dropout": 0.0
+  },
+  "train": {
+    "cmd": "train",
+    "encoder": "resnet18",
+    "pretrained": true,
+    "readout": "pool",
+    "head": "act",
+    "steps": 5000,
+    "batch": 8,
+    "horizon": 100,
+    "dec_layers": 4,
+    "lr": 0.0001,
+    "enc_lr_mult": 0.1,
+    "seed": 0,
+    "device": null,
+    "out": "runs/aloha",
+    "eval_episodes": 10,
+    "episodes": 50,
+    "query_every": 1,
+    "flow_steps": 4,
+    "ckpt": null
+  }
+}

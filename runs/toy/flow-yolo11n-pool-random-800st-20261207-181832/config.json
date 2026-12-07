@@ -1,0 +1,43 @@
+{
+  "model": {
+    "encoder": "yolo11n.pt",
+    "pretrained_encoder": false,
+    "freeze_encoder": false,
+    "freeze_bn": true,
+    "pool": [
+      8,
+      4,
+      2
+    ],
+    "num_cams": 1,
+    "image_size": 224,
+    "dim": 256,
+    "heads": 8,
+    "ctx_layers": 2,
+    "dec_layers": 3,
+    "state_dim": 2,
+    "action_dim": 2,
+    "horizon": 8,
+    "head": "flow",
+    "readout": "pool",
+    "keypoints": 32,
+    "latent_dim": 32,
+    "kl_weight": 10.0,
+    "vocab": 4096,
+    "max_words": 16,
+    "dropout": 0.0
+  },
+  "train": {
+    "cmd": "demo",
+    "encoder": "yolo11n.pt",
+    "pretrained": false,
+    "head": "flow",
+    "device": null,
+    "steps": 800,
+    "batch": 32,
+    "lr": 0.0003,
+    "save": null,
+    "out": "runs/toy",
+    "readout": "pool"
+  }
+}
