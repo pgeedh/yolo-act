@@ -1,0 +1,43 @@
+"""Cheap CPU checks: shapes, losses, save/load, padding mask, temporal ensembling. No downloads (random-init encoders)."""
+import pathlib
+import sys
+import types
+
+import pytest
+import torch
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+import vlam  # noqa: E402
+
+
+@pytest.mark.parametrize("head,encoder,readout", [("act", "yolo11n.pt", "pool"), ("flow", "yolo11n.pt", "ssm"),
+                                                  ("act", "resnet18", "pool"), ("flow", "resnet18", "ssm")])
+def test_selftest(head, encoder, readout):
+    vlam.cmd_selftest(types.SimpleNamespace(encoder=encoder, pretrained=False, head=head, readout=readout))
+
+
+def _small(head, **kw):
+    cfg = vlam.VLAMConfig(encoder="yolo11n.pt", pretrained_encoder=False, head=head, horizon=4, state_dim=2,
+                          action_dim=2, dec_layers=1, ctx_layers=1, image_hw=(64, 96), **kw)
+    return vlam.VLAMPolicy(cfg)
+
+
+def test_padding_mask_ignores_padded_steps():
+    torch.manual_seed(0)
+    m = _small("act", cvae_mask_pad=True).eval()
+    b = dict(images=torch.rand(2, 1, 3, 64, 96), text=["a", "b"], state=torch.zeros(2, 2), actions=torch.zeros(2, 4, 2))
+    pad = torch.tensor([[False, False, True, True]] * 2)
+    torch.manual_seed(1); l0 = m.loss({**b, "pad": pad})
+    b2 = {**b, "actions": b["actions"].clone()}
+    b2["actions"][:, 2:] = 100.0  # padded steps get garbage targets
+    torch.manual_seed(1); l1 = m.loss({**b2, "pad": pad})
+    assert torch.allclose(l0, l1, atol=1e-5)
+
+
+def test_chunk_runner_returns_one_action():
+    m = _small("flow")
+    r = vlam.ChunkRunner(m, steps=1)
+    for _ in range(6):  # more steps than the horizon, so old chunks must be dropped
+        a = r(torch.rand(1, 1, 3, 64, 96), ["go"], torch.zeros(1, 2))
+        assert a.shape == (2,)
+    assert len(r.chunks) <= 4

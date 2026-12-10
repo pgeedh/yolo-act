@@ -1,0 +1,4 @@
+# Separate environment for the published LeRobot ACT reference (Gate 0). Do not install next to requirements.txt.
+lerobot==0.4.4
+mujoco==4.0.1
+gym-aloha==0.1.3

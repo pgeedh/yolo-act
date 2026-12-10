@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" style="color:#14181f">
+<style>
+svg{font-family:Helvetica,Arial,sans-serif}
+.box{fill:#ffffff;stroke:#c5ccd6;stroke-width:1.5}
+.box.acc,.box.var{fill:#fff1e8;stroke:#c2410c;stroke-width:2}
+.box.tr{stroke:#3a4352;stroke-dasharray:5 4}
+.box.alt{fill:none;stroke:#5b6574;stroke-dasharray:3 4}
+.box.meas{fill:#e9edf3;stroke:none}
+.inner{fill:#e9edf3;stroke:none}
+.chip{fill:#ffffff;stroke:#c2410c;stroke-width:1.2}
+.t{fill:#14181f;font-size:13px;font-weight:600}
+.s{fill:#5b6574;font-size:11.5px}
+.c{fill:#14181f;font-size:11.5px}
+.lbl,.tag{fill:#5b6574;font-size:10.5px;font-family:Menlo,monospace}
+.acct{fill:#c2410c;font-size:11px;font-weight:600;font-family:Menlo,monospace}
+text.acc{fill:#c2410c;font-size:11.5px;font-weight:600;font-family:Menlo,monospace}
+.arr{stroke:#3a4352;stroke-width:1.5;fill:none}
+.arr.d,.ret{stroke:#3a4352;stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.fixed{stroke:#5b6574;stroke-width:1;fill:none}
+.gap{fill:#f6f7f9}
+</style>
+<rect width="1000" height="420" fill="#f6f7f9"/>
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+
+      <!-- top annotations -->
+      <text class="lbl" x="95" y="86" text-anchor="middle">environment</text>
+      <text class="acc" x="325" y="86" text-anchor="middle">INDEPENDENT VARIABLE</text>
+      <path class="fixed" d="M470 96 V92 H980 V96"/>
+      <text class="lbl" x="725" y="84" text-anchor="middle">held fixed across encoders</text>
+
+      <!-- boxes -->
+      <rect class="box" x="20" y="110" width="150" height="90" rx="6"/>
+      <text class="t" x="95" y="140" text-anchor="middle">MuJoCo 4.0.1</text>
+      <text class="s" x="95" y="161" text-anchor="middle">simulated task</text>
+      <text class="s" x="95" y="179" text-anchor="middle">RGB + joint state</text>
+
+      <rect class="box var" x="230" y="110" width="190" height="90" rx="6"/>
+      <text class="t" x="325" y="140" text-anchor="middle">Visual encoder</text>
+      <text class="s" x="325" y="161" text-anchor="middle">ResNet18 · YOLO11n/s</text>
+      <text class="s" x="325" y="179" text-anchor="middle">random vs pretrained init</text>
+
+      <rect class="box" x="470" y="110" width="120" height="90" rx="6"/>
+      <text class="t" x="530" y="140" text-anchor="middle">Readout</text>
+      <text class="s" x="530" y="161" text-anchor="middle">spatial softmax</text>
+      <text class="s" x="530" y="179" text-anchor="middle">or pooled tokens</text>
+
+      <rect class="box" x="640" y="110" width="140" height="90" rx="6"/>
+      <text class="t" x="710" y="140" text-anchor="middle">Context</text>
+      <text class="s" x="710" y="161" text-anchor="middle">transformer</text>
+      <text class="s" x="710" y="179" text-anchor="middle">tokens + state</text>
+
+      <rect class="box" x="830" y="110" width="150" height="90" rx="6"/>
+      <text class="t" x="905" y="140" text-anchor="middle">Action head</text>
+      <text class="s" x="905" y="161" text-anchor="middle">ACT one-shot</text>
+      <text class="s" x="905" y="179" text-anchor="middle">or flow, 1–10 steps</text>
+
+      <!-- forward arrows -->
+      <line class="arr" x1="170" y1="155" x2="228" y2="155" marker-end="url(#ah)"/>
+      <text class="lbl" x="199" y="146" text-anchor="middle">frames</text>
+      <line class="arr" x1="420" y1="155" x2="468" y2="155" marker-end="url(#ah)"/>
+      <text class="lbl" x="444" y="146" text-anchor="middle">maps</text>
+      <line class="arr" x1="590" y1="155" x2="638" y2="155" marker-end="url(#ah)"/>
+      <text class="lbl" x="614" y="146" text-anchor="middle">tokens</text>
+      <line class="arr" x1="780" y1="155" x2="828" y2="155" marker-end="url(#ah)"/>
+      <text class="lbl" x="804" y="146" text-anchor="middle">context</text>
+
+      <!-- return loop -->
+      <path class="ret" d="M905 200 V300 H95 V202" marker-end="url(#ah)"/>
+      <rect x="290" y="288" width="430" height="24" fill="#f6f7f9"/>
+      <text class="lbl" x="500" y="304" text-anchor="middle">action chunk (H × A): execute, observe, re-plan</text>
+
+      <!-- measured -->
+      <text class="lbl" x="20" y="346">measured per encoder × head × seed</text>
+      <rect class="box meas" x="20" y="358" width="300" height="42" rx="6"/>
+      <text class="s" x="170" y="383" text-anchor="middle">success rate · 95% CI over seeds</text>
+      <rect class="box meas" x="350" y="358" width="300" height="42" rx="6"/>
+      <text class="s" x="500" y="383" text-anchor="middle">latency · ms per chunk, batch 1</text>
+      <rect class="box meas" x="680" y="358" width="300" height="42" rx="6"/>
+      <text class="s" x="830" y="383" text-anchor="middle">parameters · FLOPs</text>
+    </svg>

@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="770" viewBox="0 0 1080 770" style="color:#14181f">
+<style>
+svg{font-family:Helvetica,Arial,sans-serif}
+.box{fill:#ffffff;stroke:#c5ccd6;stroke-width:1.5}
+.box.acc,.box.var{fill:#fff1e8;stroke:#c2410c;stroke-width:2}
+.box.tr{stroke:#3a4352;stroke-dasharray:5 4}
+.box.alt{fill:none;stroke:#5b6574;stroke-dasharray:3 4}
+.box.meas{fill:#e9edf3;stroke:none}
+.inner{fill:#e9edf3;stroke:none}
+.chip{fill:#ffffff;stroke:#c2410c;stroke-width:1.2}
+.t{fill:#14181f;font-size:13px;font-weight:600}
+.s{fill:#5b6574;font-size:11.5px}
+.c{fill:#14181f;font-size:11.5px}
+.lbl,.tag{fill:#5b6574;font-size:10.5px;font-family:Menlo,monospace}
+.acct{fill:#c2410c;font-size:11px;font-weight:600;font-family:Menlo,monospace}
+text.acc{fill:#c2410c;font-size:11.5px;font-weight:600;font-family:Menlo,monospace}
+.arr{stroke:#3a4352;stroke-width:1.5;fill:none}
+.arr.d,.ret{stroke:#3a4352;stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.fixed{stroke:#5b6574;stroke-width:1;fill:none}
+.gap{fill:#f6f7f9}
+</style>
+<rect width="1080" height="770" fill="#f6f7f9"/>
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+
+      <!-- lane titles -->
+      <text class="lbl" x="20" y="70">INPUTS</text>
+      <text class="lbl" x="240" y="70">PERCEPTION</text>
+      <text class="lbl" x="520" y="70">CONTEXT</text>
+      <text class="lbl" x="780" y="70">DECODER</text>
+      <text class="acct" x="355" y="92" text-anchor="middle">REPLACES ResNet18</text>
+
+      <!-- inputs -->
+      <rect class="box" x="20" y="110" width="170" height="60" rx="6"/>
+      <text class="t" x="105" y="136" text-anchor="middle">Camera frames</text>
+      <text class="s" x="105" y="155" text-anchor="middle">[B, N, 3, 224, 224]</text>
+
+      <rect class="box" x="20" y="325" width="170" height="50" rx="6"/>
+      <text class="t" x="105" y="347" text-anchor="middle">Instruction</text>
+      <text class="s" x="105" y="364" text-anchor="middle">text string</text>
+
+      <rect class="box" x="20" y="395" width="170" height="50" rx="6"/>
+      <text class="t" x="105" y="417" text-anchor="middle">Joint state</text>
+      <text class="s" x="105" y="434" text-anchor="middle">[B, S]</text>
+
+      <rect class="box tr" x="20" y="490" width="170" height="60" rx="6"/>
+      <text class="t" x="105" y="516" text-anchor="middle">Action chunk</text>
+      <text class="s" x="105" y="535" text-anchor="middle">[B, H, A] · target</text>
+
+      <!-- perception: YOLO -->
+      <rect class="box acc" x="240" y="100" width="230" height="100" rx="6"/>
+      <text class="t" x="355" y="121" text-anchor="middle">YOLO backbone + neck</text>
+      <text class="s" x="355" y="138" text-anchor="middle">Detect head dropped</text>
+      <text class="s" x="355" y="153" text-anchor="middle">yolo11n · random or COCO init</text>
+      <rect class="chip" x="250" y="162" width="64" height="28" rx="4"/>
+      <text class="c" x="282" y="180" text-anchor="middle">P3 · 64ch</text>
+      <rect class="chip" x="322" y="162" width="64" height="28" rx="4"/>
+      <text class="c" x="354" y="180" text-anchor="middle">P4 · 128</text>
+      <rect class="chip" x="394" y="162" width="64" height="28" rx="4"/>
+      <text class="c" x="426" y="180" text-anchor="middle">P5 · 256</text>
+
+      <rect class="box" x="240" y="225" width="230" height="80" rx="6"/>
+      <text class="t" x="355" y="247" text-anchor="middle">Readout</text>
+      <text class="s" x="355" y="265" text-anchor="middle">1×1 conv + pool 8² · 4² · 2²</text>
+      <text class="s" x="355" y="281" text-anchor="middle">84 tokens per camera</text>
+      <text class="s" x="355" y="297" text-anchor="middle">or spatial softmax keypoints</text>
+
+      <rect class="box" x="240" y="325" width="230" height="50" rx="6"/>
+      <text class="t" x="355" y="347" text-anchor="middle">Text tokens</text>
+      <text class="s" x="355" y="364" text-anchor="middle">hashed words → embedding · 16</text>
+
+      <rect class="box" x="240" y="395" width="230" height="50" rx="6"/>
+      <text class="t" x="355" y="417" text-anchor="middle">State token</text>
+      <text class="s" x="355" y="434" text-anchor="middle">normalise → MLP · 1 token</text>
+
+      <rect class="box tr" x="240" y="480" width="230" height="100" rx="6"/>
+      <text class="t" x="355" y="503" text-anchor="middle">CVAE encoder</text>
+      <text class="s" x="355" y="523" text-anchor="middle">[CLS, state, actions] → 2 layers</text>
+      <text class="s" x="355" y="540" text-anchor="middle">→ μ, log σ² → z ∈ R³²</text>
+      <text class="tag" x="355" y="566" text-anchor="middle">training only · test uses z = 0</text>
+
+      <!-- context -->
+      <rect class="box" x="520" y="225" width="200" height="220" rx="6"/>
+      <text class="t" x="620" y="250" text-anchor="middle">Context transformer</text>
+      <text class="s" x="620" y="268" text-anchor="middle">2 layers · pre-norm</text>
+      <rect class="inner" x="534" y="285" width="172" height="26" rx="4"/>
+      <text class="c" x="620" y="302" text-anchor="middle">vision  84 · N</text>
+      <rect class="inner" x="534" y="317" width="172" height="26" rx="4"/>
+      <text class="c" x="620" y="334" text-anchor="middle">text  16</text>
+      <rect class="inner" x="534" y="349" width="172" height="26" rx="4"/>
+      <text class="c" x="620" y="366" text-anchor="middle">state  1</text>
+      <rect class="inner" x="534" y="381" width="172" height="26" rx="4"/>
+      <text class="c" x="620" y="398" text-anchor="middle">z  1 (CVAE style token)</text>
+      <text class="tag" x="620" y="429" text-anchor="middle">output = memory</text>
+
+      <!-- flow alt -->
+      <rect class="box alt" x="780" y="100" width="280" height="72" rx="6"/>
+      <text class="t" x="920" y="121" text-anchor="middle">Alternative: head = flow</text>
+      <text class="s" x="920" y="139" text-anchor="middle">no CVAE, no z token</text>
+      <text class="s" x="920" y="156" text-anchor="middle">input: noisy chunk + time · 1–10 Euler steps</text>
+
+      <!-- decoder -->
+      <rect class="box" x="780" y="190" width="280" height="280" rx="6"/>
+      <text class="t" x="920" y="212" text-anchor="middle">Action decoder</text>
+      <text class="s" x="920" y="229" text-anchor="middle">H learned queries, input 0</text>
+      <rect class="inner" x="800" y="245" width="240" height="38" rx="4"/>
+      <text class="c" x="920" y="268" text-anchor="middle">self-attention over H slots</text>
+      <rect class="inner" x="800" y="293" width="240" height="38" rx="4"/>
+      <text class="c" x="920" y="316" text-anchor="middle">cross-attention to memory</text>
+      <rect class="inner" x="800" y="341" width="240" height="38" rx="4"/>
+      <text class="c" x="920" y="364" text-anchor="middle">MLP</text>
+      <text class="tag" x="920" y="398" text-anchor="middle">× 4 blocks</text>
+      <rect class="inner" x="800" y="410" width="240" height="40" rx="4"/>
+      <text class="c" x="920" y="434" text-anchor="middle">Linear → [B, H, A]</text>
+
+      <!-- output + inference -->
+      <rect class="box" x="800" y="500" width="240" height="50" rx="6"/>
+      <text class="t" x="920" y="522" text-anchor="middle">Predicted action chunk</text>
+      <text class="s" x="920" y="539" text-anchor="middle">H future actions</text>
+
+      <rect class="box" x="800" y="590" width="240" height="60" rx="6"/>
+      <text class="t" x="920" y="613" text-anchor="middle">Temporal ensembling</text>
+      <text class="s" x="920" y="632" text-anchor="middle">w_i = exp(−m · i), i = 0 oldest</text>
+
+      <rect class="box" x="800" y="690" width="240" height="55" rx="6"/>
+      <text class="t" x="920" y="713" text-anchor="middle">MuJoCo 4.0.1</text>
+      <text class="s" x="920" y="731" text-anchor="middle">executes a_t, renders next frame</text>
+
+      <!-- loss -->
+      <rect class="box tr" x="520" y="595" width="220" height="60" rx="6"/>
+      <text class="t" x="630" y="618" text-anchor="middle">Loss</text>
+      <text class="s" x="630" y="636" text-anchor="middle">L1(chunk, target) + 10 · KL</text>
+      <text class="tag" x="630" y="650" text-anchor="middle">training only</text>
+
+      <!-- arrows: inputs to perception -->
+      <line class="arr" x1="190" y1="140" x2="238" y2="140" marker-end="url(#ah)"/>
+      <line class="arr" x1="355" y1="200" x2="355" y2="223" marker-end="url(#ah)"/>
+      <text class="lbl" x="363" y="216">P3 P4 P5</text>
+      <line class="arr" x1="190" y1="350" x2="238" y2="350" marker-end="url(#ah)"/>
+      <line class="arr" x1="190" y1="420" x2="238" y2="420" marker-end="url(#ah)"/>
+      <line class="arr d" x1="190" y1="520" x2="238" y2="520" marker-end="url(#ah)"/>
+      <line class="arr d" x1="355" y1="445" x2="355" y2="478" marker-end="url(#ah)"/>
+      <text class="lbl" x="363" y="466">state</text>
+
+      <!-- perception to context -->
+      <line class="arr" x1="470" y1="265" x2="518" y2="265" marker-end="url(#ah)"/>
+      <line class="arr" x1="470" y1="350" x2="518" y2="350" marker-end="url(#ah)"/>
+      <line class="arr" x1="470" y1="420" x2="518" y2="420" marker-end="url(#ah)"/>
+      <path class="arr d" d="M470 540 H620 V447" marker-end="url(#ah)"/>
+      <text class="lbl" x="540" y="532">z (sampled)</text>
+      <path class="arr d" d="M470 568 H500 V625 H518" marker-end="url(#ah)"/>
+      <text class="lbl" x="396" y="598" text-anchor="middle"> </text>
+      <text class="lbl" x="494" y="600" text-anchor="end">μ, σ</text>
+
+      <!-- context to decoder -->
+      <line class="arr" x1="720" y1="312" x2="798" y2="312" marker-end="url(#ah)"/>
+      <text class="lbl" x="758" y="304" text-anchor="middle">memory</text>
+
+      <!-- decoder to chunk to ensembling to sim -->
+      <line class="arr" x1="920" y1="470" x2="920" y2="498" marker-end="url(#ah)"/>
+      <line class="arr" x1="920" y1="550" x2="920" y2="588" marker-end="url(#ah)"/>
+      <text class="lbl" x="928" y="574">chunk each step</text>
+      <line class="arr" x1="920" y1="650" x2="920" y2="688" marker-end="url(#ah)"/>
+      <text class="lbl" x="928" y="674">a_t</text>
+
+      <!-- chunk to loss -->
+      <path class="arr d" d="M800 525 H770 V625 H742" marker-end="url(#ah)"/>
+
+      <!-- return loop -->
+      <path class="arr d" d="M800 718 H8 V140 H18" marker-end="url(#ah)"/>
+      <rect class="gap" x="250" y="706" width="320" height="24"/>
+      <text class="lbl" x="410" y="722" text-anchor="middle">next frames + joint state, every step</text>
+    </svg>

@@ -62,6 +62,7 @@ class VLAMConfig:
     keypoints: int = 32              # keypoints per scale for readout="ssm"
     latent_dim: int = 32             # CVAE style variable z (head="act")
     kl_weight: float = 10.0          # ACT default
+    cvae_mask_pad: bool = False      # ACT masks padded steps inside the CVAE encoder; False = what the reported runs used
     # text
     vocab: int = 4096
     max_words: int = 16
@@ -292,12 +293,15 @@ class VLAMPolicy(nn.Module):
         return dict(total=tot, encoder=enc, rest=tot - enc)
 
     # -- core
-    def cvae_encode(self, a, state):
+    def cvae_encode(self, a, state, pad=None):
         """a: normalised action chunk [B,H,A]. Returns (mu, logvar) of the style variable z."""
         B = a.shape[0]
         s = self.cvae_state((state - self.s_mean) / self.s_std).unsqueeze(1)
         x = torch.cat([self.cvae_cls.expand(B, -1, -1), s, self.cvae_act(a)], 1) + self.cvae_pos
-        mu, logvar = self.cvae_out(self.cvae_enc(x)[:, 0]).chunk(2, -1)
+        kpm = None
+        if pad is not None and self.cfg.cvae_mask_pad:
+            kpm = torch.cat([torch.zeros(B, 2, dtype=torch.bool, device=a.device), pad.to(a.device)], 1)
+        mu, logvar = self.cvae_out(self.cvae_enc(x, src_key_padding_mask=kpm)[:, 0]).chunk(2, -1)
         return mu, logvar.clamp(-10, 10)
 
     def encode_context(self, images, text, state, z=None):
@@ -332,7 +336,7 @@ class VLAMPolicy(nn.Module):
         reduce = (lambda x: x.mean()) if keep is None else (lambda x: (x * keep).sum() / (keep.sum() * x.shape[-1]).clamp_min(1))
         B = a.shape[0]
         if self.cfg.head == "act":
-            mu, logvar = self.cvae_encode(a, state)
+            mu, logvar = self.cvae_encode(a, state, pad)
             z = mu + torch.randn_like(mu) * (0.5 * logvar).exp()
             ctx, pad = self.encode_context(images, batch["text"], state, z)
             pred = self.denoise(torch.zeros_like(a), torch.zeros(B, device=dev), ctx, pad)
