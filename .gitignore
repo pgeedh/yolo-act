@@ -6,3 +6,7 @@ benchmarks/data/
 runs/**/model/
 runs/aloha_smoke/
 runs/*.log
+runs/**/ckpt_*/
+runs/**/resume.pt
+.venv-ref/
+hf_export/
