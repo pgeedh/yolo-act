@@ -378,10 +378,12 @@ class VLAMPolicy(nn.Module):
         torch.save(self.state_dict(), os.path.join(path, "pytorch_model.pt"))
 
     @classmethod
-    def from_pretrained(cls, path, map_location="cpu"):
+    def from_pretrained(cls, path, map_location="cpu", subfolder=None):
         if not os.path.isdir(path):  # treat as a Hugging Face repo id
             from huggingface_hub import snapshot_download
             path = snapshot_download(path)
+        if subfolder:  # e.g. "checkpoints/step_25000"
+            path = os.path.join(path, subfolder)
         d = json.load(open(os.path.join(path, "config.json")))
         d["pool"] = tuple(d["pool"])
         d["image_hw"] = tuple(d["image_hw"]) if d.get("image_hw") else None
