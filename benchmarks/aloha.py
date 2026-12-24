@@ -25,14 +25,38 @@ import torch
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from vlam import ChunkRunner, VLAMConfig, VLAMPolicy, _device, _write_video  # noqa: E402
 
-REPO = "lerobot/aloha_sim_transfer_cube_human"
+TASKS = {  # name: (dataset, gym env, instruction, max episode steps = demo length, cache subfolder)
+    "transfer": ("lerobot/aloha_sim_transfer_cube_human", "gym_aloha/AlohaTransferCube-v0", "transfer the cube", 400, ""),
+    "insertion": ("lerobot/aloha_sim_insertion_human", "gym_aloha/AlohaInsertion-v0", "insert the peg into the socket", 500, "insertion"),
+}
 H, W = 192, 256  # camera resolution fed to the policy (both multiples of 32); the sim renders 480x640
-CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
-TASK = "transfer the cube"
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+
+
+def set_task(name):
+    global REPO, ENV, TASK, MAX_STEPS, CACHE
+    REPO, ENV, TASK, MAX_STEPS, sub = TASKS[name]
+    CACHE = os.path.join(DATA, sub) if sub else DATA
+
+
+set_task("transfer")
+
+
+def ffmpeg_exe():
+    """System ffmpeg if installed, else the binary bundled with imageio-ffmpeg."""
+    import shutil
+    if shutil.which("ffmpeg"):
+        return "ffmpeg"
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
 
 
 # ----------------------------------------------------------------------------- data
 def prep(a):
+    ready = os.path.join(CACHE, "READY")
+    if os.path.exists(ready):
+        print(f"data already prepared in {CACHE}")
+        return
     import pandas as pd
     from huggingface_hub import snapshot_download
 
@@ -48,7 +72,7 @@ def prep(a):
     frames = np.lib.format.open_memmap(os.path.join(CACHE, "frames.npy"), mode="w+", dtype=np.uint8, shape=(n, H, W, 3))
     i = 0
     for v in sorted(glob.glob(f"{root}/videos/observation.images.top/chunk-*/file-*.mp4")):
-        cmd = ["ffmpeg", "-v", "error", "-i", v, "-vf", f"scale={W}:{H}:flags=area", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
+        cmd = [ffmpeg_exe(), "-v", "error", "-i", v, "-vf", f"scale={W}:{H}:flags=area", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
         p = subprocess.Popen(cmd, stdout=subprocess.PIPE)
         while i < n:
             buf = p.stdout.read(H * W * 3)
@@ -59,6 +83,7 @@ def prep(a):
         p.stdout.close(); p.wait()
     frames.flush()
     assert i == n, f"decoded {i} frames but the table has {n} rows; frame/row alignment is unverified"
+    open(ready, "w").write(REPO + "\n")  # written last, so an interrupted prep is redone
     print(f"prepared {n} frames, {int(df['episode_index'].nunique())} episodes -> {CACHE}")
 
 
@@ -94,7 +119,7 @@ def evaluate(policy, episodes, seed, run, query_every=1, flow_steps=4, videos=2,
     from PIL import Image, ImageDraw
 
     dev = policy.device
-    env = gym.make("gym_aloha/AlohaTransferCube-v0", obs_type="pixels_agent_pos", max_episode_steps=400)
+    env = gym.make(ENV, obs_type="pixels_agent_pos", max_episode_steps=MAX_STEPS)
     runner = ChunkRunner(policy, m=0.01, query_every=query_every, steps=flow_steps)
     res, vid, t0 = [], [], time.time()
     for ep in range(episodes):
@@ -128,7 +153,8 @@ def evaluate(policy, episodes, seed, run, query_every=1, flow_steps=4, videos=2,
 # ----------------------------------------------------------------------------- commands
 def make_run(a, cfg):
     init = "pretrained" if cfg.pretrained_encoder else "random"
-    name = f"{cfg.head}-{os.path.basename(cfg.encoder).split('.')[0]}-{cfg.readout}-{init}-{a.steps}st-s{a.seed}-{time.strftime('%Y%m%d-%H%M%S')}"
+    task = "" if a.task == "transfer" else a.task + "-"
+    name = f"{task}{cfg.head}-{os.path.basename(cfg.encoder).split('.')[0]}-{cfg.readout}-{init}-{a.steps}st-s{a.seed}-{time.strftime('%Y%m%d-%H%M%S')}"
     run = a.resume or os.path.join(a.out, name)
     os.makedirs(run, exist_ok=True)
     open(os.path.join(run, "config.json"), "w").write(json.dumps(dict(model=asdict(cfg), train=vars(a)), indent=2, default=str))
@@ -144,7 +170,8 @@ def train(a):
     torch.manual_seed(a.seed)
     rng = np.random.default_rng(a.seed)
     cfg = VLAMConfig(encoder=a.encoder, pretrained_encoder=a.pretrained, readout=a.readout, head=a.head,
-                     horizon=a.horizon, state_dim=14, action_dim=14, num_cams=1, image_hw=(H, W), dec_layers=a.dec_layers)
+                     horizon=a.horizon, state_dim=14, action_dim=14, num_cams=1, image_hw=(H, W), dec_layers=a.dec_layers,
+                     cvae_mask_pad=a.cvae_mask_pad)
     data = Aloha(a.horizon)
     m = VLAMPolicy(cfg).to(dev)
     m.set_stats(torch.from_numpy(data.actions), torch.from_numpy(data.states))
@@ -182,8 +209,9 @@ def train(a):
         if a.ckpt_every and (step % a.ckpt_every == 0 or step == a.steps):
             m.save_pretrained(os.path.join(run, f"ckpt_{step}"))
             torch.save(dict(model=m.state_dict(), opt=opt.state_dict(), sched=sched.state_dict(), step=step,
-                            losses=losses, curve=curve), rp)
-    res = dict(eval_curve={str(k): v for k, v in curve.items()},head=cfg.head, encoder=cfg.encoder, pretrained=cfg.pretrained_encoder, readout=cfg.readout, seed=a.seed,
+                            losses=losses, curve=curve), rp + ".tmp")
+            os.replace(rp + ".tmp", rp)  # atomic: a crash while saving keeps the previous file
+    res = dict(task=a.task, eval_curve={str(k): v for k, v in curve.items()}, head=cfg.head, encoder=cfg.encoder, pretrained=cfg.pretrained_encoder, readout=cfg.readout, seed=a.seed,
                steps=a.steps, batch=a.batch, device=dev, params=m.num_params(), train_seconds=round(time.time() - t0, 1),
                final_train_loss=float(np.mean(losses[-50:])))
     open(os.path.join(run, "metrics.csv"), "w").write("step,loss\n" + "".join(f"{i + 1},{l:.6f}\n" for i, l in enumerate(losses)))
@@ -209,7 +237,11 @@ def train(a):
 def eval_cmd(a):
     dev = a.device or _device()
     m = VLAMPolicy.from_pretrained(a.ckpt).to(dev).eval()
-    run = os.path.dirname(a.ckpt.rstrip("/"))
+    if os.path.isdir(a.ckpt):
+        run = os.path.dirname(os.path.abspath(a.ckpt))
+    else:  # Hugging Face repo id
+        run = os.path.join(a.out, "eval-" + a.ckpt.replace("/", "--"))
+    os.makedirs(run, exist_ok=True)
     log = print
     res = evaluate(m, a.episodes, a.seed, run, a.query_every, a.flow_steps, log=log)
     log(f"SUCCESS RATE {res['success_rate']:.1%}  mean max reward {res['mean_max_reward']:.2f}/4")
@@ -219,6 +251,8 @@ def eval_cmd(a):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["prep", "train", "eval"])
+    ap.add_argument("--task", default="transfer", choices=list(TASKS))
+    ap.add_argument("--cvae-mask-pad", dest="cvae_mask_pad", action="store_true", help="mask padded steps in the CVAE encoder, as ACT does")
     ap.add_argument("--encoder", default="yolo11n.pt")
     ap.add_argument("--no-pretrained", dest="pretrained", action="store_false")
     ap.add_argument("--readout", default="pool", choices=["pool", "ssm"])
@@ -241,4 +275,5 @@ if __name__ == "__main__":
     ap.add_argument("--eval-at", dest="eval_at", default="", help="comma list of steps, e.g. 25000,50000,100000 (uses --eval-episodes)")
     ap.add_argument("--resume", default=None, help="existing run folder to continue from its resume.pt")
     args = ap.parse_args()
+    set_task(args.task)
     {"prep": prep, "train": train, "eval": eval_cmd}[args.cmd](args)

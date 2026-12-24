@@ -1,0 +1,18 @@
+{
+  "cmd": "train",
+  "task": "transfer",
+  "encoder": "yolo26n.pt",
+  "steps": 80000,
+  "batch": 8,
+  "seed": 1000,
+  "ckpt_every": 5000,
+  "eval_at": "20000,40000,60000,80000",
+  "eval_episodes": 50,
+  "device": null,
+  "out": "runs/aloha",
+  "params": {
+    "total": 42578222,
+    "encoder": 2262624,
+    "rest": 40315598
+  }
+}

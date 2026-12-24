@@ -13,3 +13,5 @@ numpy==2.4.6
 pillow==13.0.0
 opencv-python-headless==5.1.0.95
 matplotlib==3.11.2
+imageio-ffmpeg==0.8.2  # bundled ffmpeg, used when none is installed
+certifi

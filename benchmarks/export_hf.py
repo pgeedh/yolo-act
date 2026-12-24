@@ -1,33 +1,26 @@
 """
-Package a finished run as a Hugging Face model repo: model card, final model, a checkpoint per saved step,
-training logs, evaluation results and rollout videos. Builds a local folder; uploads only with --push.
+Package a trained run as a Hugging Face model repo: model card, final model, tested checkpoints, logs and results.
+Builds a local folder in hf_export/; uploads only with --push.
 
   python benchmarks/export_hf.py --run runs/aloha/<run folder>
   python benchmarks/export_hf.py --run runs/aloha/<run folder> --push <user>/<repo> --private   # after `hf auth login`
 
-Load a published checkpoint:
-  p = snapshot_download("<user>/<repo>"); sys.path.insert(0, p)
-  from vlam import VLAMPolicy
-  VLAMPolicy.from_pretrained(p)                                          # final model
-  VLAMPolicy.from_pretrained(p, subfolder="checkpoints/step_25000")      # an earlier checkpoint
+Works for vlam.py policies (benchmarks/aloha.py) and for LeRobot's ACT (benchmarks/lerobot_act.py).
 """
 import argparse
 import glob
 import json
-import math
 import os
 import shutil
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+CODE = "https://github.com/pgeedh/yolo-act"
+MODEL_FILES = ("config.json", "pytorch_model.pt")
 
 
 def wilson(k, n, z=1.96):
-    if n == 0:
-        return 0.0, 0.0
-    p = k / n
-    d = 1 + z * z / n
-    c = (p + z * z / (2 * n)) / d
-    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    p, d = k / n, 1 + z * z / n
+    c, h = (p + z * z / (2 * n)) / d, z * (p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5 / d
     return max(0.0, c - h), min(1.0, c + h)
 
 
@@ -36,130 +29,165 @@ def cp(src, dst):
     shutil.copy2(src, dst)
 
 
+def pct(k, n):
+    lo, hi = wilson(k, n)
+    return f"{k}/{n} ({k / n:.1%}) | {lo:.0%} to {hi:.0%}"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--checkpoints", default="tested", help="'tested' (those evaluated during training), 'all', 'none', or steps such as 25000,50000")
     ap.add_argument("--push", default=None, help="Hugging Face repo id to upload to, e.g. user/yolo-act-aloha")
     ap.add_argument("--private", action="store_true")
     a = ap.parse_args()
 
     run = a.run.rstrip("/")
-    res = json.load(open(f"{run}/results.json"))
-    runcfg = json.load(open(f"{run}/config.json"))
+    res, cfg = json.load(open(f"{run}/results.json")), json.load(open(f"{run}/config.json"))
+    lerobot = res["head"] == "lerobot-act"
+    final = f"{run}/ckpt_{res['steps']}" if lerobot else f"{run}/model"
     out = a.out or os.path.join(ROOT, "hf_export", os.path.basename(run))
+    if os.path.exists(out) and os.listdir(out) and not os.path.exists(f"{out}/.yolo-act-export"):
+        raise SystemExit(f"{out} exists and was not made by this script; choose another --out")
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out)
+    open(f"{out}/.yolo-act-export", "w").close()
 
-    # final model at the repo root, so from_pretrained(repo) works
-    for f in ("config.json", "pytorch_model.pt"):
-        cp(f"{run}/model/{f}", f"{out}/{f}")
-    steps = []
-    for d in sorted(glob.glob(f"{run}/ckpt_*"), key=lambda p: int(p.rsplit("_", 1)[1])):
-        s = int(d.rsplit("_", 1)[1]); steps.append(s)
-        for f in ("config.json", "pytorch_model.pt"):
-            cp(f"{d}/{f}", f"{out}/checkpoints/step_{s}/{f}")
-    # training artifacts
-    for f, dst in (("metrics.csv", "training/metrics.csv"), ("loss.png", "training/loss.png"),
-                   ("log.txt", "training/log.txt"), ("config.json", "training/run_config.json"),
-                   ("results.json", "training/results.json")):
+    for f in MODEL_FILES:  # at the repo root, so loading by repo id works
+        cp(f"{final}/{f}", f"{out}/{f}")
+    curve = res.get("eval_curve") or ({str(res["steps"]): res["eval"]} if res.get("eval") else {})
+    saved = sorted(int(d.rsplit("_", 1)[1]) for d in glob.glob(f"{run}/ckpt_*"))
+    want = {"all": saved, "none": [], "tested": [int(s) for s in curve]}.get(a.checkpoints)
+    want = [int(s) for s in a.checkpoints.split(",")] if want is None else want
+    steps = [s for s in saved if s in want and s != res["steps"]]
+    for s in steps:
+        for f in MODEL_FILES:
+            cp(f"{run}/ckpt_{s}/{f}", f"{out}/checkpoints/step_{s}/{f}")
+    for f in ("metrics.csv", "loss.png", "log.txt", "results.json"):
         if os.path.exists(f"{run}/{f}"):
-            cp(f"{run}/{f}", f"{out}/{dst}")
-    vids = sorted(glob.glob(f"{run}/eval_rollouts*.mp4") + glob.glob(f"{run}/eval_rollouts*.gif"))
-    for v in vids:
+            cp(f"{run}/{f}", f"{out}/training/{f}")
+    cp(f"{run}/config.json", f"{out}/training/run_config.json")
+    for v in sorted(glob.glob(f"{run}/eval_rollouts*.mp4")):
         cp(v, f"{out}/videos/{os.path.basename(v)}")
-    cp(f"{ROOT}/vlam.py", f"{out}/vlam.py")
-    cp(f"{ROOT}/benchmarks/aloha.py", f"{out}/benchmarks/aloha.py")
+    cp(f"{ROOT}/LICENSE", f"{out}/LICENSE")
+    if not lerobot:
+        cp(f"{ROOT}/vlam.py", f"{out}/vlam.py")
 
-    # evaluation table
-    curve = res.get("eval_curve") or ({str(res.get("steps")): res["eval"]} if res.get("eval") else {})
-    rows = []
-    for s, e in sorted(curve.items(), key=lambda kv: int(kv[0])):
-        n = e["episodes"]; k = round(e["success_rate"] * n); lo, hi = wilson(k, n)
-        rows.append(f"| {int(s):,} | {n} | {k}/{n} ({e['success_rate']:.0%}) | {lo:.0%} – {hi:.0%} | {e['mean_max_reward']:.2f} |")
-    table = ("| Training steps | Episodes | Success | 95% CI (Wilson) | Mean max reward (of 4) |\n|---|---|---|---|---|\n" + "\n".join(rows)) if rows else "No evaluation recorded for this run."
-    m = runcfg["model"]; t = runcfg["train"]; p = res["params"]
-    mujoco = next((e.get("mujoco") for e in curve.values() if e.get("mujoco")), "4.0.1")
-    ck = "".join(f"- `checkpoints/step_{s}/`\n" for s in steps) or "- (final model only)\n"
+    bench = sorted(glob.glob(f"{run}/benchmark-{os.path.basename(final)}-*/benchmark.json"), key=lambda f: -json.load(open(f))["episodes"])
+    headline = "The final model has not been benchmarked on many episodes yet."
+    if bench:
+        b = json.load(open(bench[0])); ref = b.get("published_act_same_seeds")
+        cp(bench[0], f"{out}/training/benchmark_{b['episodes']}.json")
+        headline = f"| Model | Success | 95% interval |\n|---|---|---|\n| **This model** | {pct(b['successes'], b['episodes'])} |"
+        if ref:
+            headline += (f"\n| [LeRobot's published ACT](https://huggingface.co/lerobot/act_aloha_sim_transfer_cube_human), same starting positions, "
+                         f"as reported by LeRobot | {pct(ref['successes'], ref['episodes'])} |")
+    rows = "\n".join(f"| {int(s):,} | {pct(round(e['success_rate'] * e['episodes']), e['episodes'])} |" for s, e in sorted(curve.items(), key=lambda kv: int(kv[0])))
+    task = res.get("task", "transfer")
+    data = {"transfer": "lerobot/aloha_sim_transfer_cube_human", "insertion": "lerobot/aloha_sim_insertion_human"}[task]
+    enc, p = res["encoder"], res["params"]
+    if lerobot:
+        title = f"LeRobot's ACT with a {enc.split('.')[0]} image encoder"
+        about = ("LeRobot's unmodified ACT (0.4.4), with its ResNet18 backbone replaced by the pretrained YOLO backbone and neck."
+                 if not enc.startswith("resnet") else "LeRobot's unmodified ACT (0.4.4), trained with the yolo-act scripts.")
+        size, train, lr = "480 x 640", cfg, "1e-5"
+        use = f"""```
+git clone {CODE} && cd yolo-act
+./run.sh lerobot-setup
+./run.sh lerobot-benchmark REPO_ID
+```"""
+    else:
+        m, train = cfg["model"], cfg["train"]
+        title = f"YOLO-Act: {enc.split('.')[0]} robot policy"
+        about = "An ACT-style policy in one file (`vlam.py`): the image encoder's features go to a transformer that predicts the next 100 joint commands."
+        size, lr = f"{m['image_hw'][0]} x {m['image_hw'][1]}", f"{train['lr']} (encoder x {train['enc_lr_mult']}), cosine decay"
+        use = f"""```python
+import sys
+from huggingface_hub import snapshot_download
+path = snapshot_download("REPO_ID"); sys.path.insert(0, path)
+from vlam import VLAMPolicy                      # needs torch and ultralytics
+policy = VLAMPolicy.from_pretrained(path)        # or subfolder="checkpoints/step_<N>"
+```
+
+To test it in the simulator:
+
+```
+git clone {CODE} && cd yolo-act
+./run.sh setup
+./run.sh eval REPO_ID        # 50 episodes; `benchmark` runs 500
+```"""
+    use = use.replace("REPO_ID", a.push or "<user>/<repo>")
+    earlier = f"Earlier checkpoints are in `checkpoints/`: steps {', '.join(f'{s:,}' for s in steps)}." if steps else ""
     card = f"""---
+license: agpl-3.0
+library_name: pytorch
 pipeline_tag: robotics
+datasets:
+- {data}
 tags:
 - robotics
 - imitation-learning
-- action-chunking
+- act
 - yolo
+- ultralytics
 - aloha
 - mujoco
 ---
 
-# yolo-act: {m['head'].upper()} policy with a {m['encoder']} image encoder (ALOHA sim transfer cube)
+# {title}
 
-An ACT-style policy (CVAE, transformer decoder, action chunks, temporal ensembling) in a single file (`vlam.py`).
-The image encoder is a swappable backbone; this run uses **{m['encoder']}** ({'pretrained' if m['pretrained_encoder'] else 'random init'}).
+{about}
 
-**Status: research in progress.** Numbers below come from this run only (one seed). They have not yet been validated against the
-published ACT reference, and the encoder comparison is not yet statistically established.
+Task: ALOHA simulation, {'two arms hand over a cube' if task == 'transfer' else 'two arms insert a peg'}, one RGB camera. Code, comparisons and full experiment log: {CODE}
 
 ## Results
 
-{table}
+{headline}
 
-Task: ALOHA sim transfer cube, RGB `top` camera only, MuJoCo {mujoco}. Success is the environment's `is_success` flag.
-Episode seeds are identical across checkpoints and across encoders (seeds 1000 and up).
+Tests during training, for tracking progress:
 
-## Model
+| Training steps | Success | 95% interval |
+|---|---|---|
+{rows}
+
+## Use
+
+{use}
+
+{earlier}
+
+## Details
 
 | | |
 |---|---|
-| Encoder | {m['encoder']} ({'pretrained' if m['pretrained_encoder'] else 'random init'}), readout `{m['readout']}` |
-| Head | {m['head']} (CVAE latent {m['latent_dim']}, KL weight {m['kl_weight']}) |
-| Chunk length | {m['horizon']} |
-| Parameters | {p['total']/1e6:.1f}M total, {p['encoder']/1e6:.1f}M encoder |
-| Input | one RGB camera resized to {m['image_hw'][0]}x{m['image_hw'][1]}, 14-d joint state |
-| Output | {m['horizon']} x 14 joint-position actions |
+| Encoder | {enc}, pretrained; {p['encoder'] / 1e6:.1f}M parameters |
+| Whole policy | {p['total'] / 1e6:.1f}M parameters |
+| Input | one RGB image, {size}, and 14 joint positions |
+| Output | the next 100 joint-position targets for both arms |
+| Data | [`{data}`](https://huggingface.co/datasets/{data}), 50 human demonstrations (MIT) |
+| Training | {res['steps']:,} steps, batch {res['batch']}, AdamW, learning rate {lr}, seed {res['seed']}, {res['train_seconds'] / 3600:.1f} h on `{res['device']}` |
 
-## Training
+## Limits
 
-Data: `lerobot/aloha_sim_transfer_cube_human` (50 human demos, MIT). {res['steps']:,} steps, batch {res['batch']}, AdamW,
-lr {t['lr']} (encoder x{t['enc_lr_mult']}), cosine schedule, seed {res['seed']}, device `{res['device']}`, {res['train_seconds']/3600:.1f} h.
-Loss curve: `training/loss.png`; per-step loss: `training/metrics.csv`; full config: `training/run_config.json`.
-
-## Checkpoints
-
-The repo root holds the final model. Earlier checkpoints:
-
-{ck}
-## Load
-
-```python
-import sys
-from huggingface_hub import snapshot_download
-p = snapshot_download("<user>/<repo>"); sys.path.insert(0, p)
-from vlam import VLAMPolicy
-policy = VLAMPolicy.from_pretrained(p)                                      # final model
-policy = VLAMPolicy.from_pretrained(p, subfolder="checkpoints/step_25000")  # an earlier checkpoint
-```
-
-Requires `torch`, `ultralytics` (and `torchvision` for ResNet encoders). Evaluation: `benchmarks/aloha.py eval --ckpt <dir>`.
-
-## Limitations
-
-Simulation only, one seed, short training relative to published ACT runs, lower image resolution (192x256 vs 480x640).
-Rollout videos in `videos/` show the first two evaluation episodes of each checkpoint; they are not cherry-picked.
+Simulation only, one task and one training seed. Not tested on a real robot. `videos/` shows the first two test episodes at each checkpoint, not a
+selection of good ones.
 
 ## License
 
-Not chosen yet. Importing `ultralytics` makes the combined work AGPL-3.0 in practice.
+AGPL-3.0, following `ultralytics`.
 """
     open(f"{out}/README.md", "w").write(card)
+    os.remove(f"{out}/.yolo-act-export") if a.push else None
     size = sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(out) for f in fs) / 1e6
-    print(f"built {out}  ({size:.0f} MB, {len(steps)} checkpoints, {len(vids)} video files)")
+    print(f"built {os.path.relpath(out)}  ({size:.0f} MB, {len(steps)} earlier checkpoints)")
 
     if a.push:
         from huggingface_hub import HfApi
         api = HfApi()
         api.create_repo(a.push, repo_type="model", private=a.private, exist_ok=True)
         api.upload_folder(folder_path=out, repo_id=a.push, repo_type="model")
+        open(f"{out}/.yolo-act-export", "w").close()
         print(f"uploaded to https://huggingface.co/{a.push}")
 
 

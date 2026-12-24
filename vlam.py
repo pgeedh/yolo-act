@@ -20,7 +20,7 @@ Dependencies: torch, ultralytics (for the YOLO encoder). Nothing else.
     loss = policy.loss(dict(images=imgs, text=["pick up the cup"], state=s, actions=a))
     actions = policy.predict(imgs, ["pick up the cup"], s, steps=4)
 
-License note: importing ultralytics makes this AGPL-3.0 in practice. Pick your license accordingly.
+License: AGPL-3.0, the license of ultralytics, which this file imports.
 """
 from __future__ import annotations
 

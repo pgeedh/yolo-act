@@ -94,4 +94,12 @@ negative result. If E4 >= E3 by a clear margin, proceed to benchmarks 2 and 3.
 - Week 3+: depends on the gate.
 
 ## Deviations
-(none yet)
+- 2026-12-07: ran an ALOHA pilot before the PushT gate, with 10 evaluation episodes instead of the 50 required above.
+- 2026-12-23: the first long run uses YOLO26n, which is newer than the YOLO11 models listed in section 3.
+- 2026-12-23: the long run started before Gate 0 was done. LeRobot's published result is used as the reference for now; its weights have not been
+  rerun here, and our ResNet18 policy has not been trained at this length. No claim about the encoder can be made until that is done.
+- 2026-12-23: correction to section 3b. The model card reports 83.0% over 500 episodes for a checkpoint at 80,000 steps, not 87.6% at 100,000.
+- 2026-12-24: LeRobot's published weights were run in our simulator for 50 episodes: 39 successes, against 38 in their own report. A full 500-episode
+  rerun and our own ResNet18 training are still open.
+- 2026-12-24: added a run outside the plan, LeRobot's ACT with a YOLO26n encoder (run 4 in the experiment log). It scored 337/500, below the
+  published 415/500.

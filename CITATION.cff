@@ -6,4 +6,5 @@ authors:
     given-names: Pruthvi Omkar
 repository-code: "https://github.com/pgeedh/yolo-act"
 version: 0.1.0
-date-released: 2026-12-10
+license: AGPL-3.0-only
+date-released: 2026-12-24

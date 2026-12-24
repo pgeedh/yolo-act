@@ -1,3 +1,10 @@
-run,head,encoder,init,readout,seed,params_m,train_steps,episodes,successes,success_rate,ci_low,ci_high,mean_max_reward,train_hours
-act-resnet18-pool-pretrained-5000st-s0-20261207-185116,act,resnet18,pretrained,pool,0,22.5,5000,10,2,0.2,0.057,0.51,0.9,0.26
-act-yolo11n-pool-pretrained-5000st-s0-20261207-183816,act,yolo11n.pt,pretrained,pool,0,13.4,5000,10,4,0.4,0.168,0.687,2.0,0.17
+task,run,head,encoder,init,readout,seed,params_m,train_steps,episodes,successes,success_rate,ci_low,ci_high,mean_max_reward,train_hours
+transfer,lerobot-act-yolo26n-80k,lerobot-act,yolo26n.pt,pretrained,stride-32 map,1000,42.6,20000,50,26,0.52,0.385,0.652,2.88,6.72
+transfer,lerobot-act-yolo26n-80k,lerobot-act,yolo26n.pt,pretrained,stride-32 map,1000,42.6,40000,50,33,0.66,0.522,0.776,3.16,6.72
+transfer,lerobot-act-yolo26n-80k,lerobot-act,yolo26n.pt,pretrained,stride-32 map,1000,42.6,60000,50,35,0.7,0.562,0.809,3.28,6.72
+transfer,lerobot-act-yolo26n-80k,lerobot-act,yolo26n.pt,pretrained,stride-32 map,1000,42.6,80000,50,36,0.72,0.583,0.825,3.3,6.72
+transfer,pilot-resnet18-5k,act,resnet18,pretrained,pool,0,22.5,5000,10,2,0.2,0.057,0.51,0.9,0.26
+transfer,pilot-yolo11n-5k,act,yolo11n.pt,pretrained,pool,0,13.4,5000,10,4,0.4,0.168,0.687,2.0,0.17
+transfer,yolo26n-100k,act,yolo26n.pt,pretrained,pool,0,13.5,25000,50,31,0.62,0.482,0.741,2.84,2.46
+transfer,yolo26n-100k,act,yolo26n.pt,pretrained,pool,0,13.5,50000,50,30,0.6,0.462,0.724,2.84,2.46
+transfer,yolo26n-100k,act,yolo26n.pt,pretrained,pool,0,13.5,100000,50,35,0.7,0.562,0.809,3.08,2.46

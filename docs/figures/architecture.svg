@@ -36,7 +36,7 @@ text.acc{fill:#c2410c;font-size:11.5px;font-weight:600;font-family:Menlo,monospa
       <!-- inputs -->
       <rect class="box" x="20" y="110" width="170" height="60" rx="6"/>
       <text class="t" x="105" y="136" text-anchor="middle">Camera frames</text>
-      <text class="s" x="105" y="155" text-anchor="middle">[B, N, 3, 224, 224]</text>
+      <text class="s" x="105" y="155" text-anchor="middle">[B, N, 3, 192, 256]</text>
 
       <rect class="box" x="20" y="325" width="170" height="50" rx="6"/>
       <text class="t" x="105" y="347" text-anchor="middle">Instruction</text>
@@ -54,7 +54,7 @@ text.acc{fill:#c2410c;font-size:11.5px;font-weight:600;font-family:Menlo,monospa
       <rect class="box acc" x="240" y="100" width="230" height="100" rx="6"/>
       <text class="t" x="355" y="121" text-anchor="middle">YOLO backbone + neck</text>
       <text class="s" x="355" y="138" text-anchor="middle">Detect head dropped</text>
-      <text class="s" x="355" y="153" text-anchor="middle">yolo11n · random or COCO init</text>
+      <text class="s" x="355" y="153" text-anchor="middle">YOLO26n · COCO weights</text>
       <rect class="chip" x="250" y="162" width="64" height="28" rx="4"/>
       <text class="c" x="282" y="180" text-anchor="middle">P3 · 64ch</text>
       <rect class="chip" x="322" y="162" width="64" height="28" rx="4"/>
