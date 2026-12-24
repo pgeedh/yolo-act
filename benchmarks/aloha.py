@@ -154,7 +154,7 @@ def evaluate(policy, episodes, seed, run, query_every=1, flow_steps=4, videos=2,
 def make_run(a, cfg):
     init = "pretrained" if cfg.pretrained_encoder else "random"
     task = "" if a.task == "transfer" else a.task + "-"
-    name = f"{task}{cfg.head}-{os.path.basename(cfg.encoder).split('.')[0]}-{cfg.readout}-{init}-{a.steps}st-s{a.seed}-{time.strftime('%Y%m%d-%H%M%S')}"
+    name = f"{task}{cfg.head}-{os.path.basename(cfg.encoder).split('.')[0]}-{cfg.readout}{a.p3_pool}-{init}-{a.steps}st-s{a.seed}-{time.strftime('%Y%m%d-%H%M%S')}"
     run = a.resume or os.path.join(a.out, name)
     os.makedirs(run, exist_ok=True)
     open(os.path.join(run, "config.json"), "w").write(json.dumps(dict(model=asdict(cfg), train=vars(a)), indent=2, default=str))
@@ -171,7 +171,7 @@ def train(a):
     rng = np.random.default_rng(a.seed)
     cfg = VLAMConfig(encoder=a.encoder, pretrained_encoder=a.pretrained, readout=a.readout, head=a.head,
                      horizon=a.horizon, state_dim=14, action_dim=14, num_cams=1, image_hw=(H, W), dec_layers=a.dec_layers,
-                     cvae_mask_pad=a.cvae_mask_pad)
+                     cvae_mask_pad=a.cvae_mask_pad, **({} if not a.p3_pool else dict(pool=(tuple(int(x) for x in a.p3_pool.split("x")), 4, 2))))
     data = Aloha(a.horizon)
     m = VLAMPolicy(cfg).to(dev)
     m.set_stats(torch.from_numpy(data.actions), torch.from_numpy(data.states))
@@ -256,6 +256,7 @@ if __name__ == "__main__":
     ap.add_argument("--encoder", default="yolo11n.pt")
     ap.add_argument("--no-pretrained", dest="pretrained", action="store_false")
     ap.add_argument("--readout", default="pool", choices=["pool", "ssm"])
+    ap.add_argument("--p3-pool", dest="p3_pool", default="", help="rows x columns kept from the finest YOLO map, e.g. 12x16 (default 8x8)")
     ap.add_argument("--head", default="act", choices=["act", "flow"])
     ap.add_argument("--steps", type=int, default=2000)
     ap.add_argument("--batch", type=int, default=8)

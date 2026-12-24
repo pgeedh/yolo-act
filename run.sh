@@ -5,6 +5,7 @@ cd "$(dirname "$0")"
 PY=.venv/bin/python
 REF=.venv-ref/bin/python
 TASK=${TASK:-transfer}
+P3_POOL=${P3_POOL:-}
 SEED_LEROBOT=${SEED:-1000}  # the seed LeRobot used
 SEED=${SEED:-0}
 
@@ -32,6 +33,7 @@ Options (put before the command):
   TASK=insertion   peg insertion instead of cube transfer
   SEED=1           another training seed
   ENCODERS="yolo26n.pt yolo26s.pt"   which encoders 'demo' and 'full' train
+  P3_POOL=12x16    keep more detail from YOLO's finest feature map in 'full' (default 8x8)
 Example: TASK=insertion ./run.sh demo
 TXT
 }
@@ -75,7 +77,7 @@ train() { $PY benchmarks/aloha.py train --task "$TASK" --head act --seed "$SEED"
 full() {
   local steps=100000 enc name prev resume d
   for enc in ${ENCODERS:-yolo26n.pt}; do
-    name="act-$(basename "${enc%%.*}")-pool-pretrained-${steps}st-s${SEED}-"
+    name="act-$(basename "${enc%%.*}")-pool${P3_POOL}-pretrained-${steps}st-s${SEED}-"
     [ "$TASK" = transfer ] || name="$TASK-$name"
     resume=""; prev=""
     for d in runs/aloha/"$name"*/; do
@@ -83,7 +85,7 @@ full() {
       if [ -f "$d/results.json" ]; then prev=$d; elif [ -f "$d/resume.pt" ]; then resume=${d%/}; fi
     done
     if [ -n "$prev" ]; then echo "$enc already finished: $prev"; continue; fi
-    train --encoder "$enc" --cvae-mask-pad --steps $steps --ckpt-every 5000 \
+    train --encoder "$enc" --cvae-mask-pad --p3-pool "$P3_POOL" --steps $steps --ckpt-every 5000 \
       --eval-at 25000,50000,100000 --eval-episodes 50 ${resume:+--resume "$resume"}
   done
 }

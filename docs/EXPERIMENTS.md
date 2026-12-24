@@ -6,6 +6,21 @@ per-episode scores are in [`results/runs`](../results/runs).
 
 ![Success during training](figures/learning_curves.svg)
 
+## 5. Finer P3 features, 100,000 steps
+
+**Status: running** (started 24 December 2026).
+
+**Question:** does keeping more detail from YOLO's finest feature map help the robot pick up the cube? Suggested by Glenn Jocher of Ultralytics in
+[this discussion](https://github.com/ultralytics/ultralytics/discussions/27941), after run 3 failed to lift the cube in 85 of 500 episodes.
+
+**Only change from run 3:** the P3 map (24x32) is averaged to 12x16 instead of 8x8, so one token covers 16x16 pixels instead of 24x32. This gives 212
+visual tokens instead of 84. P4, P5, seed, data and training settings are the same. Command: `P3_POOL=12x16 ./run.sh full`.
+
+**Measures, fixed in advance:** on seeds 1000 to 1499 with the final model, first the lift rate (reward of 2 or more; run 3: 415/500), then the
+success rate (run 3: 372/500), each compared seed by seed.
+
+**Limits:** one training seed each, so a small difference could come from the training run rather than the change.
+
 ## 4. LeRobot's ACT with YOLO26n instead of ResNet18, 80,000 steps
 
 **Status: finished** (23 to 24 December 2026; 6 h 51 min for training and the four 50-episode tests).

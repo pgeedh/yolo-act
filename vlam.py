@@ -45,7 +45,7 @@ class VLAMConfig:
     pretrained_encoder: bool = True  # False -> build from yaml skeleton, no download
     freeze_encoder: bool = False
     freeze_bn: bool = True           # keep BatchNorm statistics fixed (good for small batches)
-    pool: tuple = (8, 4, 2)          # tokens per camera per scale = sum(p*p) = 84
+    pool: tuple = (8, 4, 2)          # grid per scale (P3, P4, P5): p means p x p, (rows, columns) also works; 84 tokens
     num_cams: int = 1
     image_size: int = 224            # square size, multiple of 32
     image_hw: tuple | None = None    # (H, W), both multiples of 32; overrides image_size for non-square cameras
@@ -152,12 +152,17 @@ def build_encoder(cfg: VLAMConfig):
     return ResNetEncoder(cfg) if cfg.encoder.lower().startswith("resnet") else YOLOEncoder(cfg)
 
 
+def grid(p):
+    return (p, p) if isinstance(p, int) else tuple(p)
+
+
 def pool_to(x, p):
-    """Adaptive average pool to p×p. MPS only supports divisible sizes, so resize to a multiple of p first."""
+    """Adaptive average pool to p×p, or to p = (rows, columns). MPS only supports divisible sizes, so resize to a multiple first."""
+    ph, pw = grid(p)
     h, w = x.shape[-2:]
-    if h % p or w % p:
-        x = F.interpolate(x, size=(math.ceil(h / p) * p, math.ceil(w / p) * p), mode="bilinear", align_corners=False)
-    return F.adaptive_avg_pool2d(x, p)
+    if h % ph or w % pw:
+        x = F.interpolate(x, size=(math.ceil(h / ph) * ph, math.ceil(w / pw) * pw), mode="bilinear", align_corners=False)
+    return F.adaptive_avg_pool2d(x, (ph, pw))
 
 
 class VisionTokens(nn.Module):
@@ -175,7 +180,7 @@ class VisionTokens(nn.Module):
             t = len(self.enc.channels)
         else:
             self.proj = nn.ModuleList([nn.Conv2d(c, cfg.dim, 1) for c in self.enc.channels])
-            t = sum(p * p for p in cfg.pool)
+            t = sum(math.prod(grid(p)) for p in cfg.pool)
         self.pos = nn.Parameter(torch.randn(1, 1, t, cfg.dim) * 0.02)
         self.cam = nn.Parameter(torch.randn(1, cfg.num_cams, 1, cfg.dim) * 0.02)
         self.norm = nn.LayerNorm(cfg.dim)

@@ -41,3 +41,11 @@ def test_chunk_runner_returns_one_action():
         a = r(torch.rand(1, 1, 3, 64, 96), ["go"], torch.zeros(1, 2))
         assert a.shape == (2,)
     assert len(r.chunks) <= 4
+
+
+def test_finer_p3_grid_survives_save_and_load(tmp_path):
+    m = _small("act", pool=((4, 6), 2, 1)).eval()
+    x = (torch.rand(1, 1, 3, 64, 96), ["go"], torch.zeros(1, 2))
+    assert m.vision(x[0]).shape[1] == 4 * 6 + 2 * 2 + 1
+    m.save_pretrained(tmp_path)
+    assert torch.allclose(m.predict(*x), vlam.VLAMPolicy.from_pretrained(str(tmp_path)).eval().predict(*x))
