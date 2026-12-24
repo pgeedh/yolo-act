@@ -61,6 +61,8 @@ episodes in the handover itself (77 against 36).
   M6 Mac.
 - LeRobot's ACT is still the better model on this task. The gap is far larger than test luck explains.
 - Putting YOLO26n into LeRobot's own ACT, at higher image resolution, did not help: 67.4%.
+- Keeping more detail from YOLO's finest feature map, [suggested by Ultralytics' founder](https://github.com/ultralytics/ultralytics/discussions/27941),
+  did not help the robot lift the cube: 402 lifts in 500 episodes against 415, and 70.0% success against 74.4%.
 
 **What it does not show**
 - Whether YOLO is a better or worse encoder than ResNet18. That needs a ResNet18 model trained here with the same script, which has not been run.

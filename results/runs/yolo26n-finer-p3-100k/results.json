@@ -1,0 +1,953 @@
+{
+  "task": "transfer",
+  "eval_curve": {
+    "25000": {
+      "episodes": 50,
+      "success_rate": 0.6,
+      "mean_max_reward": 2.84,
+      "per_episode": [
+        {
+          "episode": 0,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 1,
+          "max_reward": 0.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 2,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 278
+        },
+        {
+          "episode": 3,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 4,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 302
+        },
+        {
+          "episode": 5,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 296
+        },
+        {
+          "episode": 6,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 7,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 274
+        },
+        {
+          "episode": 8,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 329
+        },
+        {
+          "episode": 9,
+          "max_reward": 2.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 10,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 256
+        },
+        {
+          "episode": 11,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 12,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 318
+        },
+        {
+          "episode": 13,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 308
+        },
+        {
+          "episode": 14,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 15,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 16,
+          "max_reward": 2.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 17,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 298
+        },
+        {
+          "episode": 18,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 302
+        },
+        {
+          "episode": 19,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 271
+        },
+        {
+          "episode": 20,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 21,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 316
+        },
+        {
+          "episode": 22,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 298
+        },
+        {
+          "episode": 23,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 265
+        },
+        {
+          "episode": 24,
+          "max_reward": 2.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 25,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 253
+        },
+        {
+          "episode": 26,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 27,
+          "max_reward": 0.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 28,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 29,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 286
+        },
+        {
+          "episode": 30,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 31,
+          "max_reward": 0.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 32,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 254
+        },
+        {
+          "episode": 33,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 263
+        },
+        {
+          "episode": 34,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 285
+        },
+        {
+          "episode": 35,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 314
+        },
+        {
+          "episode": 36,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 308
+        },
+        {
+          "episode": 37,
+          "max_reward": 2.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 38,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 317
+        },
+        {
+          "episode": 39,
+          "max_reward": 2.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 40,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 290
+        },
+        {
+          "episode": 41,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 317
+        },
+        {
+          "episode": 42,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 258
+        },
+        {
+          "episode": 43,
+          "max_reward": 2.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 44,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 263
+        },
+        {
+          "episode": 45,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 289
+        },
+        {
+          "episode": 46,
+          "max_reward": 0.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 47,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 319
+        },
+        {
+          "episode": 48,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 263
+        },
+        {
+          "episode": 49,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 317
+        }
+      ],
+      "query_every": 1,
+      "flow_steps": 4,
+      "seed": 1000,
+      "mujoco": "4.0.1"
+    },
+    "50000": {
+      "episodes": 50,
+      "success_rate": 0.72,
+      "mean_max_reward": 3.14,
+      "per_episode": [
+        {
+          "episode": 0,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 1,
+          "max_reward": 0.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 2,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 304
+        },
+        {
+          "episode": 3,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 289
+        },
+        {
+          "episode": 4,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 296
+        },
+        {
+          "episode": 5,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 279
+        },
+        {
+          "episode": 6,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 7,
+          "max_reward": 0.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 8,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 330
+        },
+        {
+          "episode": 9,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 10,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 317
+        },
+        {
+          "episode": 11,
+          "max_reward": 2.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 12,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 323
+        },
+        {
+          "episode": 13,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 272
+        },
+        {
+          "episode": 14,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 300
+        },
+        {
+          "episode": 15,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 16,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 17,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 287
+        },
+        {
+          "episode": 18,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 283
+        },
+        {
+          "episode": 19,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 266
+        },
+        {
+          "episode": 20,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 21,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 322
+        },
+        {
+          "episode": 22,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 287
+        },
+        {
+          "episode": 23,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 294
+        },
+        {
+          "episode": 24,
+          "max_reward": 2.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 25,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 255
+        },
+        {
+          "episode": 26,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 293
+        },
+        {
+          "episode": 27,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 314
+        },
+        {
+          "episode": 28,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 29,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 270
+        },
+        {
+          "episode": 30,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 291
+        },
+        {
+          "episode": 31,
+          "max_reward": 2.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 32,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 260
+        },
+        {
+          "episode": 33,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 271
+        },
+        {
+          "episode": 34,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 277
+        },
+        {
+          "episode": 35,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 318
+        },
+        {
+          "episode": 36,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 290
+        },
+        {
+          "episode": 37,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 264
+        },
+        {
+          "episode": 38,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 320
+        },
+        {
+          "episode": 39,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 295
+        },
+        {
+          "episode": 40,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 263
+        },
+        {
+          "episode": 41,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 329
+        },
+        {
+          "episode": 42,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 264
+        },
+        {
+          "episode": 43,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 325
+        },
+        {
+          "episode": 44,
+          "max_reward": 0.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 45,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 240
+        },
+        {
+          "episode": 46,
+          "max_reward": 0.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 47,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 313
+        },
+        {
+          "episode": 48,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 264
+        },
+        {
+          "episode": 49,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 335
+        }
+      ],
+      "query_every": 1,
+      "flow_steps": 4,
+      "seed": 1000,
+      "mujoco": "4.0.1"
+    },
+    "100000": {
+      "episodes": 50,
+      "success_rate": 0.66,
+      "mean_max_reward": 3.0,
+      "per_episode": [
+        {
+          "episode": 0,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 1,
+          "max_reward": 0.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 2,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 301
+        },
+        {
+          "episode": 3,
+          "max_reward": 2.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 4,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 289
+        },
+        {
+          "episode": 5,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 287
+        },
+        {
+          "episode": 6,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 316
+        },
+        {
+          "episode": 7,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 8,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 321
+        },
+        {
+          "episode": 9,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 10,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 288
+        },
+        {
+          "episode": 11,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 12,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 297
+        },
+        {
+          "episode": 13,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 267
+        },
+        {
+          "episode": 14,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 319
+        },
+        {
+          "episode": 15,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 16,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 347
+        },
+        {
+          "episode": 17,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 283
+        },
+        {
+          "episode": 18,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 280
+        },
+        {
+          "episode": 19,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 20,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 21,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 321
+        },
+        {
+          "episode": 22,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 285
+        },
+        {
+          "episode": 23,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 275
+        },
+        {
+          "episode": 24,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 25,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 260
+        },
+        {
+          "episode": 26,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 292
+        },
+        {
+          "episode": 27,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 287
+        },
+        {
+          "episode": 28,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 29,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 257
+        },
+        {
+          "episode": 30,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 31,
+          "max_reward": 2.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 32,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 255
+        },
+        {
+          "episode": 33,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 272
+        },
+        {
+          "episode": 34,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 277
+        },
+        {
+          "episode": 35,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 303
+        },
+        {
+          "episode": 36,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 295
+        },
+        {
+          "episode": 37,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 253
+        },
+        {
+          "episode": 38,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 39,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 284
+        },
+        {
+          "episode": 40,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 268
+        },
+        {
+          "episode": 41,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 279
+        },
+        {
+          "episode": 42,
+          "max_reward": 1.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 43,
+          "max_reward": 2.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 44,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 301
+        },
+        {
+          "episode": 45,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 271
+        },
+        {
+          "episode": 46,
+          "max_reward": 0.0,
+          "success": false,
+          "steps": 400
+        },
+        {
+          "episode": 47,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 307
+        },
+        {
+          "episode": 48,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 269
+        },
+        {
+          "episode": 49,
+          "max_reward": 4.0,
+          "success": true,
+          "steps": 332
+        }
+      ],
+      "query_every": 1,
+      "flow_steps": 4,
+      "seed": 1000,
+      "mujoco": "4.0.1"
+    }
+  },
+  "head": "act",
+  "encoder": "yolo26n.pt",
+  "pretrained": true,
+  "readout": "pool",
+  "seed": 0,
+  "steps": 100000,
+  "batch": 8,
+  "device": "mps",
+  "params": {
+    "total": 13514670,
+    "encoder": 2262624,
+    "rest": 11252046
+  },
+  "train_seconds": 11419.3,
+  "final_train_loss": 0.014208107367157935
+}

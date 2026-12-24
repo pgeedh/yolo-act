@@ -8,7 +8,8 @@ per-episode scores are in [`results/runs`](../results/runs).
 
 ## 5. Finer P3 features, 100,000 steps
 
-**Status: running** (started 24 December 2026).
+**Status: finished, did not help** (24 December 2026; 3 h 10 min for training and the three 50-episode tests).
+Records: [`results/runs/yolo26n-finer-p3-100k`](../results/runs/yolo26n-finer-p3-100k).
 
 **Question:** does keeping more detail from YOLO's finest feature map help the robot pick up the cube? Suggested by Glenn Jocher of Ultralytics in
 [this discussion](https://github.com/ultralytics/ultralytics/discussions/27941), after run 3 failed to lift the cube in 85 of 500 episodes.
@@ -18,6 +19,26 @@ visual tokens instead of 84. P4, P5, seed, data and training settings are the sa
 
 **Measures, fixed in advance:** on seeds 1000 to 1499 with the final model, first the lift rate (reward of 2 or more; run 3: 415/500), then the
 success rate (run 3: 372/500), each compared seed by seed.
+
+| Same 500 seeds | Run 3 (P3 8x8) | This run (P3 12x16) | Only run 3 | Only this run | Exact paired p |
+|---|---|---|---|---|---|
+| Lifted the cube | 415/500 (83.0%) | 402/500 (80.4%) | 59 | 46 | 0.24 |
+| **Success** | 372/500 (74.4%) | **350/500 (70.0%, interval 66% to 74%)** | 67 | 45 | 0.047 |
+
+**Result:** the finer grid did not improve lifting, which was the aim. Success was 4.4 points lower. That is borderline for these two trained models,
+and the p-values do not cover variation between training runs, so it does not show that a finer P3 is harmful.
+
+**Failures:** of 150, the robot never lifted the cube in 98 and lifted it without completing the handover in 52. Run 3 had 85 and 43.
+
+| Step | Success, run 3 | Success, this run | Lifted, run 3 | Lifted, this run |
+|---|---|---|---|---|
+| 25,000 | 31/50 | 30/50 | 34/50 | 36/50 |
+| 50,000 | 30/50 | 36/50 | 37/50 | 39/50 |
+| 100,000 | 35/50 | 33/50 | 38/50 | 36/50 |
+
+The lead at 50,000 steps did not last. The 50-episode tests are too small to rank the two models.
+
+**Not tested:** other P3 grids, such as the full 24x32; larger input images with this grid; other pretrained weights, such as segmentation.
 
 **Limits:** one training seed each, so a small difference could come from the training run rather than the change.
 

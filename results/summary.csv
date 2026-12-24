@@ -8,3 +8,6 @@ transfer,pilot-yolo11n-5k,act,yolo11n.pt,pretrained,pool,0,13.4,5000,10,4,0.4,0.
 transfer,yolo26n-100k,act,yolo26n.pt,pretrained,pool,0,13.5,25000,50,31,0.62,0.482,0.741,2.84,2.46
 transfer,yolo26n-100k,act,yolo26n.pt,pretrained,pool,0,13.5,50000,50,30,0.6,0.462,0.724,2.84,2.46
 transfer,yolo26n-100k,act,yolo26n.pt,pretrained,pool,0,13.5,100000,50,35,0.7,0.562,0.809,3.08,2.46
+transfer,yolo26n-finer-p3-100k,act,yolo26n.pt,pretrained,pool,0,13.5,25000,50,30,0.6,0.462,0.724,2.84,3.17
+transfer,yolo26n-finer-p3-100k,act,yolo26n.pt,pretrained,pool,0,13.5,50000,50,36,0.72,0.583,0.825,3.14,3.17
+transfer,yolo26n-finer-p3-100k,act,yolo26n.pt,pretrained,pool,0,13.5,100000,50,33,0.66,0.522,0.776,3.0,3.17
