@@ -1,9 +1,25 @@
 # YOLO-Act
 
+[![Ultralytics YOLO26](https://img.shields.io/badge/Ultralytics-YOLO26-111F68?logo=ultralytics&logoColor=white)](https://github.com/ultralytics/ultralytics)
+[![PyTorch 2.15](https://img.shields.io/badge/PyTorch-2.15-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org)
+[![LeRobot 0.4.4](https://img.shields.io/badge/LeRobot-0.4.4-FFD21E?logo=huggingface&logoColor=black)](https://github.com/huggingface/lerobot)
+[![MuJoCo 4.0.1](https://img.shields.io/badge/MuJoCo-4.0.1-3C78D8)](https://mujoco.org)
+[![gym-aloha](https://img.shields.io/badge/Simulator-gym--aloha-4B5563)](https://github.com/huggingface/gym-aloha)
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org)
+[![Weights on Hugging Face](https://img.shields.io/badge/Weights-Hugging%20Face-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/PruthviGeedh/yolo-act-aloha-transfer)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-2EA44F)](LICENSE)
+
 **A pretrained YOLO, retrained to control two robot arms.**
 
 YOLO is built to find objects in images. This project removes its detection head, connects the rest to a small transformer, and trains the
 result to copy human demonstrations. The robot sees one camera image and its own joint positions, and predicts the next 100 joint commands.
+
+Built on [Ultralytics YOLO26](https://github.com/ultralytics/ultralytics):
+
+<a href="https://www.ultralytics.com"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ultralytics/assets/main/logo/Ultralytics_Logotype_Reverse.svg">
+  <img src="https://raw.githubusercontent.com/ultralytics/assets/main/logo/Ultralytics_Logotype_Original.svg" alt="Ultralytics" width="280">
+</picture></a>
 
 ![Three successful cube handovers in simulation](docs/figures/handover.gif)
 
@@ -74,7 +90,19 @@ An interrupted training or benchmark continues when you run the same command aga
 
 More commands: `./run.sh help`. What will and won't match exactly on your machine: [docs/REPRODUCE.md](docs/REPRODUCE.md).
 
-**Trained weights** will be published on Hugging Face and linked here.
+## Trained weights
+
+| Model | Success | Download |
+|---|---|---|
+| YOLO26n policy | 74.4% | [yolo-act-aloha-transfer](https://huggingface.co/PruthviGeedh/yolo-act-aloha-transfer) |
+| LeRobot's ACT with YOLO26n | 67.4% | [lerobot-act-yolo26n-aloha-transfer](https://huggingface.co/PruthviGeedh/lerobot-act-yolo26n-aloha-transfer) |
+
+Test them without training anything:
+
+```
+./run.sh eval PruthviGeedh/yolo-act-aloha-transfer                              # 50 episodes
+./run.sh lerobot-benchmark PruthviGeedh/lerobot-act-yolo26n-aloha-transfer      # 500 episodes, needs lerobot-setup
+```
 
 ## How it works
 
@@ -127,8 +155,17 @@ such as `yolo26s.pt`, and `resnet18` also work as `encoder`.
 - **Out of memory:** close other apps, or lower `--batch 8` in `run.sh`. Results will then differ from the table.
 - **Interrupted download:** run the same command again.
 
+## Credits
+
+- **[Ultralytics](https://www.ultralytics.com)** made YOLO26 and its pretrained COCO weights, which are the eyes of every YOLO policy here.
+- **[LeRobot](https://github.com/huggingface/lerobot)** (Hugging Face) provides the ACT code, published baseline and hosted dataset, and
+  [gym-aloha](https://github.com/huggingface/gym-aloha), the simulator.
+- **[ACT and ALOHA](https://github.com/tonyzhaozh/act)** (Zhao et al.) introduced the method, the task and the human demonstrations.
+- **[MuJoCo](https://mujoco.org)** (Google DeepMind) runs the physics.
+
+This is an independent research project. It is not affiliated with or endorsed by Ultralytics; the logo belongs to them.
+
 ## Citation and license
 
 To cite this work, see [CITATION.cff](CITATION.cff). The code is under [AGPL-3.0](LICENSE), the license of
-[Ultralytics](https://github.com/ultralytics/ultralytics), which it builds on. It also relies on [LeRobot](https://github.com/huggingface/lerobot),
-[gym-aloha](https://github.com/huggingface/gym-aloha) and the [ACT](https://github.com/tonyzhaozh/act) authors' demonstrations.
+[Ultralytics](https://github.com/ultralytics/ultralytics), which it builds on.

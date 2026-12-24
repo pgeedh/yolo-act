@@ -173,9 +173,12 @@ Tests during training, for tracking progress:
 Simulation only, one task and one training seed. Not tested on a real robot. `videos/` shows the first two test episodes at each checkpoint, not a
 selection of good ones.
 
-## License
+## Credits and license
 
-AGPL-3.0, following `ultralytics`.
+{'The image encoder is [Ultralytics](https://github.com/ultralytics/ultralytics) YOLO with its pretrained COCO weights. ' if not enc.startswith('resnet') else ''}The method is [ACT](https://github.com/tonyzhaozh/act); the
+data and simulator come from [LeRobot](https://github.com/huggingface/lerobot). Independent project, not affiliated with these teams.
+
+License: AGPL-3.0, following `ultralytics`.
 """
     open(f"{out}/README.md", "w").write(card)
     os.remove(f"{out}/.yolo-act-export") if a.push else None
