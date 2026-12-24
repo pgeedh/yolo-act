@@ -4,6 +4,7 @@ Record chosen test episodes of a trained policy side by side, as a GIF and an MP
   python scripts/record_video.py --ckpt runs/aloha/<run>/model --seeds 1002,1004,1007 --out runs/video
 
 Test episode k of the benchmark uses seed 1000 + k, so any benchmark episode can be replayed here.
+For models trained with benchmarks/lerobot_act.py, run this with .venv-ref/bin/python.
 """
 import argparse
 import os
@@ -15,15 +16,16 @@ import torch
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "benchmarks"))
 import aloha  # noqa: E402
+import lerobot_act  # noqa: E402
 
 
 @torch.no_grad()
-def episode(policy, seed, size):
+def episode(policy, seed, size, query_every):
     import cv2
     import gymnasium as gym
     import gym_aloha  # noqa: F401
     env = gym.make(aloha.ENV, obs_type="pixels_agent_pos", max_episode_steps=aloha.MAX_STEPS)
-    runner = aloha.ChunkRunner(policy, m=0.01, query_every=1)
+    runner = aloha.ChunkRunner(policy, m=0.01, query_every=query_every)
     obs, _ = env.reset(seed=seed)
     frames, ok, done = [], False, False
     while not done:
@@ -41,17 +43,22 @@ def episode(policy, seed, size):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ckpt", required=True, help="model folder or Hugging Face repo of a vlam.py policy")
+    ap.add_argument("--ckpt", required=True, help="model folder or Hugging Face repo")
     ap.add_argument("--task", default="transfer", choices=list(aloha.TASKS))
     ap.add_argument("--seeds", default="1000,1001,1002")
     ap.add_argument("--out", default="runs/video", help="output path without extension")
     ap.add_argument("--width", type=int, default=320, help="width of each episode in pixels")
     a = ap.parse_args()
     aloha.set_task(a.task)
-    policy = aloha.VLAMPolicy.from_pretrained(a.ckpt).to(aloha._device()).eval()
+    if lerobot_act.is_lerobot_act(a.ckpt):
+        lerobot_act.use_full_resolution(a.task)
+        policy, every = lerobot_act.LeRobotACT.load(a.ckpt), lerobot_act.HORIZON
+    else:
+        policy, every = aloha.VLAMPolicy.from_pretrained(a.ckpt), 1
+    policy = policy.to(aloha._device()).eval()
     eps = []
     for seed in [int(s) for s in a.seeds.split(",")]:
-        frames, ok = episode(policy, seed, (a.width, a.width * 3 // 4))
+        frames, ok = episode(policy, seed, (a.width, a.width * 3 // 4), every)
         print(f"seed {seed}: {'success' if ok else 'failure'}, {len(frames) - 1} steps", flush=True)
         eps.append(frames)
     n = max(map(len, eps)) + 50  # shorter episodes hold their last frame; everything holds for one more second

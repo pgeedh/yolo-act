@@ -40,6 +40,7 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--checkpoints", default="tested", help="'tested' (those evaluated during training), 'all', 'none', or steps such as 25000,50000")
     ap.add_argument("--push", default=None, help="Hugging Face repo id to upload to, e.g. user/yolo-act-aloha")
+    ap.add_argument("--repo", default=None, help="repo id to write into the model card without uploading")
     ap.add_argument("--private", action="store_true")
     a = ap.parse_args()
 
@@ -70,6 +71,11 @@ def main():
     cp(f"{run}/config.json", f"{out}/training/run_config.json")
     for v in sorted(glob.glob(f"{run}/eval_rollouts*.mp4")):
         cp(v, f"{out}/videos/{os.path.basename(v)}")
+    preview = ""
+    if os.path.exists(f"{run}/preview.gif"):  # made with scripts/record_video.py --out <run>/preview
+        cp(f"{run}/preview.gif", f"{out}/videos/preview.gif")
+        cp(f"{run}/preview.mp4", f"{out}/videos/preview.mp4")
+        preview = "\n![The robot completing the task in three test episodes](videos/preview.gif)\n\n*The first three successful test episodes, side by side. PREVIEW_RATE*\n"
     cp(f"{ROOT}/LICENSE", f"{out}/LICENSE")
     if not lerobot:
         cp(f"{ROOT}/vlam.py", f"{out}/vlam.py")
@@ -79,6 +85,7 @@ def main():
     if bench:
         b = json.load(open(bench[0])); ref = b.get("published_act_same_seeds")
         cp(bench[0], f"{out}/training/benchmark_{b['episodes']}.json")
+        preview = preview.replace("PREVIEW_RATE", f"Over {b['episodes']} test episodes the model succeeds in {b['success_rate']:.0%}.")
         headline = f"| Model | Success | 95% interval |\n|---|---|---|\n| **This model** | {pct(b['successes'], b['episodes'])} |"
         if ref:
             headline += (f"\n| [LeRobot's published ACT](https://huggingface.co/lerobot/act_aloha_sim_transfer_cube_human), same starting positions, "
@@ -89,6 +96,14 @@ def main():
             cp(f"{ROOT}/docs/figures/{f}", f"{out}/figures/{f}")
         charts = "\n![Success rates of five models](figures/results.png)\n\n![How 500 test episodes ended](figures/outcomes.png)\n"
     rows = "\n".join(f"| {int(s):,} | {pct(round(e['success_rate'] * e['episodes']), e['episodes'])} |" for s, e in sorted(curve.items(), key=lambda kv: int(kv[0])))
+    preview = preview.replace(" PREVIEW_RATE", "")
+    videos = ""
+    if a.repo or a.push:  # the video player needs full addresses
+        base = f"https://huggingface.co/{a.repo or a.push}/resolve/main/videos"
+        last = f"eval_rollouts_{res['steps']}.mp4"
+        items = [("Three successful episodes", "preview.mp4")] if preview else []
+        items += [("The first two test episodes of the final model, whatever the outcome", last)] if os.path.exists(f"{out}/videos/{last}") else []
+        videos = "## Videos\n\n" + "\n\n".join(f'**{t}**\n\n<video controls muted width="640" src="{base}/{f}"></video>' for t, f in items) + "\n\n" if items else ""
     task = res.get("task", "transfer")
     data = {"transfer": "lerobot/aloha_sim_transfer_cube_human", "insertion": "lerobot/aloha_sim_insertion_human"}[task]
     enc, p = res["encoder"], res["params"]
@@ -122,7 +137,7 @@ git clone {CODE} && cd yolo-act
 ./run.sh setup
 ./run.sh eval REPO_ID        # 50 episodes; `benchmark` runs 500
 ```"""
-    use = use.replace("REPO_ID", a.push or "<user>/<repo>")
+    use = use.replace("REPO_ID", a.repo or a.push or "<user>/<repo>")
     earlier = f"Earlier checkpoints are in `checkpoints/`: steps {', '.join(f'{s:,}' for s in steps)}." if steps else ""
     card = f"""---
 license: agpl-3.0
@@ -143,7 +158,7 @@ tags:
 # {title}
 
 {about}
-
+{preview}
 Task: ALOHA simulation, {'two arms hand over a cube' if task == 'transfer' else 'two arms insert a peg'}, one RGB camera. Code, comparisons and full experiment log: {CODE}
 
 ## Results
@@ -156,7 +171,7 @@ Tests during training, for tracking progress:
 |---|---|---|
 {rows}
 
-## Use
+{videos}## Use
 
 {use}
 
@@ -176,7 +191,7 @@ Tests during training, for tracking progress:
 ## Limits
 
 Simulation only, one task and one training seed. Not tested on a real robot. `videos/` shows the first two test episodes at each checkpoint, not a
-selection of good ones.
+selection of good ones; `preview` files show successes only.
 
 ## Credits and license
 
