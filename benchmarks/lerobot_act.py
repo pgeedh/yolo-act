@@ -123,7 +123,7 @@ class LeRobotACT(nn.Module):
             return cls.load_published()
         if not os.path.isdir(path):
             from huggingface_hub import snapshot_download
-            path = snapshot_download(path)
+            path = snapshot_download(path, allow_patterns=["config.json", "pytorch_model.pt"])
         m = cls(json.load(open(os.path.join(path, "config.json")))["encoder"], load_pretrained=False)
         m.load_state_dict(torch.load(os.path.join(path, "pytorch_model.pt"), map_location="cpu"))
         return m

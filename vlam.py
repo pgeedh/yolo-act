@@ -381,7 +381,7 @@ class VLAMPolicy(nn.Module):
     def from_pretrained(cls, path, map_location="cpu", subfolder=None):
         if not os.path.isdir(path):  # treat as a Hugging Face repo id
             from huggingface_hub import snapshot_download
-            path = snapshot_download(path)
+            path = snapshot_download(path, allow_patterns=[f"{subfolder}/*"] if subfolder else ["config.json", "pytorch_model.pt"])
         if subfolder:  # e.g. "checkpoints/step_25000"
             path = os.path.join(path, subfolder)
         d = json.load(open(os.path.join(path, "config.json")))
