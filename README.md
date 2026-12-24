@@ -42,6 +42,13 @@ Task: one arm picks up a cube and hands it to the other, in the ALOHA simulator.
 
 Our two models were tested on the same 500 starting positions as LeRobot's ACT. The other scores are as their authors reported them.
 
+### Where the robot fails
+
+![How 500 test episodes ended for three models](docs/figures/outcomes.svg)
+
+Both YOLO models fail to lift the cube more often than LeRobot's ACT (85 and 86 episodes against 49). LeRobot's ACT with YOLO26n also loses more
+episodes in the handover itself (77 against 36).
+
 **What this shows**
 - A YOLO26n policy with about a quarter of the parameters of LeRobot's ACT gets within 9 points of it. It trained in under 2.5 hours on one Apple
   M6 Mac.

@@ -83,6 +83,11 @@ def main():
         if ref:
             headline += (f"\n| [LeRobot's published ACT](https://huggingface.co/lerobot/act_aloha_sim_transfer_cube_human), same starting positions, "
                          f"as reported by LeRobot | {pct(ref['successes'], ref['episodes'])} |")
+    charts = ""
+    if bench and res.get("task", "transfer") == "transfer":
+        for f in ("results.png", "outcomes.png"):
+            cp(f"{ROOT}/docs/figures/{f}", f"{out}/figures/{f}")
+        charts = "\n![Success rates of five models](figures/results.png)\n\n![How 500 test episodes ended](figures/outcomes.png)\n"
     rows = "\n".join(f"| {int(s):,} | {pct(round(e['success_rate'] * e['episodes']), e['episodes'])} |" for s, e in sorted(curve.items(), key=lambda kv: int(kv[0])))
     task = res.get("task", "transfer")
     data = {"transfer": "lerobot/aloha_sim_transfer_cube_human", "insertion": "lerobot/aloha_sim_insertion_human"}[task]
@@ -144,7 +149,7 @@ Task: ALOHA simulation, {'two arms hand over a cube' if task == 'transfer' else 
 ## Results
 
 {headline}
-
+{charts}
 Tests during training, for tracking progress:
 
 | Training steps | Success | 95% interval |

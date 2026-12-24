@@ -1,4 +1,4 @@
-"""Draw docs/figures/results.svg and learning_curves.svg from results/runs. Published scores are as their authors reported."""
+"""Draw results.svg, learning_curves.svg and outcomes.svg in docs/figures from results/runs. Published scores are as their authors reported."""
 import json
 import os
 
@@ -27,6 +27,8 @@ def clean(ax):
 
 def save(fig, name):
     fig.savefig(f"docs/figures/{name}.svg", facecolor="white", bbox_inches="tight", pad_inches=0.2, metadata={"Date": None})
+    if name != "learning_curves":  # PNG copies for the Hugging Face model pages
+        fig.savefig(f"docs/figures/{name}.png", facecolor="white", bbox_inches="tight", pad_inches=0.2, dpi=130, metadata={"Software": None})
 
 
 def successes(run):
@@ -60,3 +62,27 @@ ax.yaxis.grid(True, color=GRID, lw=0.8); clean(ax)
 ax.set_xlabel("Training steps (thousands). 50 test episodes per point; lines show 95% intervals."); ax.set_ylabel("Success")
 ax.legend(frameon=False, loc="lower right")
 save(fig, "learning_curves")
+
+
+def outcomes(run):
+    eps = json.load(open(f"results/runs/{run}/benchmark_500.json"))["per_episode"]
+    ok, lifted = sum(e["success"] for e in eps), sum(not e["success"] and e["max_reward"] >= 2 for e in eps)
+    return ok, lifted, len(eps) - ok - lifted
+
+
+# LeRobot's counts come from eval_info.json in their model repo (seeds 1000 to 1499)
+rows = [("ACT, LeRobot (ResNet18)", (415, 36, 49)), ("YOLO26n policy (this repo)", outcomes("yolo26n-100k")),
+        ("LeRobot's ACT with YOLO26n (this repo)", outcomes("lerobot-act-yolo26n-80k"))]
+parts = (("Handover completed", OURS, "white"), ("Lifted, but no handover", SECOND, INK), ("Never lifted the cube", "#c9c8c0", INK))
+fig, ax = plt.subplots(figsize=(8.6, 2.5))
+for i, (name, counts) in enumerate(rows):
+    left = 0
+    for n, (label, color, ink) in zip(counts, parts):
+        ax.barh(i, n, left=left, height=0.55, color=color, edgecolor="white", linewidth=2, label=label if i == 0 else None)
+        ax.text(left + n / 2, i, str(n), ha="center", va="center", color=ink, weight="bold")
+        left += n
+ax.set_yticks(range(len(rows)), [r[0] for r in rows]); ax.invert_yaxis()
+ax.set_xlim(0, 500); ax.set_xticks(range(0, 501, 100)); clean(ax)
+ax.set_xlabel("Test episodes, same 500 starting positions", fontsize=10)
+ax.legend(frameon=False, ncol=3, loc="lower center", bbox_to_anchor=(0.35, 1.0), handlelength=1, fontsize=10)
+save(fig, "outcomes")
