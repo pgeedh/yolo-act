@@ -1,0 +1,1012 @@
+run folder: runs/aloha/lerobot-act-yolo26n-80000st-s1000
+device=mps encoder=yolo26n.pt params={'total': 42578222, 'encoder': 2262624, 'rest': 40315598}
+step      1  loss 77.9708  l1 0.8910  1s
+step    100  loss 10.6313  l1 0.6313  30s
+step    200  loss 4.0453  l1 0.5558  59s
+step    300  loss 3.3057  l1 0.4862  89s
+step    400  loss 2.8861  l1 0.4062  119s
+step    500  loss 2.6774  l1 0.3968  149s
+step    600  loss 2.5067  l1 0.3711  180s
+step    700  loss 2.3343  l1 0.3559  210s
+step    800  loss 2.2134  l1 0.3386  240s
+step    900  loss 2.0823  l1 0.3026  270s
+step   1000  loss 1.9825  l1 0.2879  300s
+step   1100  loss 1.9140  l1 0.2830  330s
+step   1200  loss 1.8103  l1 0.2834  360s
+step   1300  loss 1.7241  l1 0.2727  390s
+step   1400  loss 1.6391  l1 0.2659  420s
+step   1500  loss 1.5977  l1 0.2557  451s
+step   1600  loss 1.5171  l1 0.2512  481s
+step   1700  loss 1.4422  l1 0.2451  511s
+step   1800  loss 1.3814  l1 0.2510  541s
+step   1900  loss 1.3330  l1 0.2499  571s
+step   2000  loss 1.2698  l1 0.2407  601s
+step   2100  loss 1.1945  l1 0.2344  632s
+step   2200  loss 1.1471  l1 0.2276  662s
+step   2300  loss 1.0794  l1 0.2267  692s
+step   2400  loss 1.0457  l1 0.2219  722s
+step   2500  loss 0.9948  l1 0.2210  752s
+step   2600  loss 0.9625  l1 0.2167  782s
+step   2700  loss 0.9183  l1 0.2200  812s
+step   2800  loss 0.8777  l1 0.2217  842s
+step   2900  loss 0.8265  l1 0.2116  872s
+step   3000  loss 0.8016  l1 0.2087  902s
+step   3100  loss 0.7631  l1 0.2123  932s
+step   3200  loss 0.7396  l1 0.2070  962s
+step   3300  loss 0.7000  l1 0.2048  992s
+step   3400  loss 0.6678  l1 0.2069  1022s
+step   3500  loss 0.6408  l1 0.2065  1052s
+step   3600  loss 0.6237  l1 0.2088  1083s
+step   3700  loss 0.5897  l1 0.1979  1113s
+step   3800  loss 0.5718  l1 0.2016  1144s
+step   3900  loss 0.5544  l1 0.1960  1174s
+step   4000  loss 0.5280  l1 0.1970  1205s
+step   4100  loss 0.5120  l1 0.1936  1236s
+step   4200  loss 0.4915  l1 0.1977  1267s
+step   4300  loss 0.4718  l1 0.1868  1298s
+step   4400  loss 0.4634  l1 0.1996  1328s
+step   4500  loss 0.4498  l1 0.1902  1359s
+step   4600  loss 0.4283  l1 0.1828  1389s
+step   4700  loss 0.4190  l1 0.1895  1420s
+step   4800  loss 0.4051  l1 0.1840  1450s
+step   4900  loss 0.3889  l1 0.1818  1481s
+step   5000  loss 0.3848  l1 0.1801  1511s
+step   5100  loss 0.3769  l1 0.1827  1541s
+step   5200  loss 0.3669  l1 0.1808  1571s
+step   5300  loss 0.3510  l1 0.1789  1602s
+step   5400  loss 0.3406  l1 0.1726  1632s
+step   5500  loss 0.3386  l1 0.1788  1663s
+step   5600  loss 0.3326  l1 0.1728  1693s
+step   5700  loss 0.3215  l1 0.1743  1725s
+step   5800  loss 0.3101  l1 0.1695  1757s
+step   5900  loss 0.3145  l1 0.1751  1787s
+step   6000  loss 0.3052  l1 0.1719  1819s
+step   6100  loss 0.3013  l1 0.1686  1850s
+step   6200  loss 0.2923  l1 0.1649  1882s
+step   6300  loss 0.2838  l1 0.1651  1916s
+step   6400  loss 0.2826  l1 0.1658  1948s
+step   6500  loss 0.2756  l1 0.1620  1980s
+step   6600  loss 0.2735  l1 0.1662  2012s
+step   6700  loss 0.2740  l1 0.1652  2042s
+step   6800  loss 0.2704  l1 0.1655  2074s
+step   6900  loss 0.2610  l1 0.1634  2104s
+step   7000  loss 0.2636  l1 0.1664  2135s
+step   7100  loss 0.2560  l1 0.1619  2167s
+step   7200  loss 0.2549  l1 0.1623  2199s
+step   7300  loss 0.2489  l1 0.1618  2230s
+step   7400  loss 0.2452  l1 0.1616  2260s
+step   7500  loss 0.2412  l1 0.1546  2290s
+step   7600  loss 0.2376  l1 0.1549  2320s
+step   7700  loss 0.2324  l1 0.1540  2350s
+step   7800  loss 0.2328  l1 0.1534  2380s
+step   7900  loss 0.2282  l1 0.1499  2410s
+step   8000  loss 0.2253  l1 0.1482  2440s
+step   8100  loss 0.2276  l1 0.1536  2470s
+step   8200  loss 0.2217  l1 0.1516  2501s
+step   8300  loss 0.2181  l1 0.1486  2531s
+step   8400  loss 0.2194  l1 0.1493  2562s
+step   8500  loss 0.2106  l1 0.1444  2592s
+step   8600  loss 0.2103  l1 0.1470  2622s
+step   8700  loss 0.2102  l1 0.1457  2652s
+step   8800  loss 0.2081  l1 0.1456  2683s
+step   8900  loss 0.2070  l1 0.1475  2713s
+step   9000  loss 0.2043  l1 0.1439  2743s
+step   9100  loss 0.2031  l1 0.1413  2774s
+step   9200  loss 0.2005  l1 0.1421  2804s
+step   9300  loss 0.2001  l1 0.1441  2835s
+step   9400  loss 0.2012  l1 0.1444  2865s
+step   9500  loss 0.1949  l1 0.1421  2895s
+step   9600  loss 0.1910  l1 0.1412  2925s
+step   9700  loss 0.1884  l1 0.1367  2956s
+step   9800  loss 0.1897  l1 0.1406  2986s
+step   9900  loss 0.1902  l1 0.1413  3016s
+step  10000  loss 0.1848  l1 0.1381  3046s
+step  10100  loss 0.1855  l1 0.1383  3077s
+step  10200  loss 0.1780  l1 0.1322  3107s
+step  10300  loss 0.1792  l1 0.1355  3137s
+step  10400  loss 0.1806  l1 0.1361  3167s
+step  10500  loss 0.1770  l1 0.1334  3197s
+step  10600  loss 0.1799  l1 0.1371  3227s
+step  10700  loss 0.1721  l1 0.1312  3258s
+step  10800  loss 0.1734  l1 0.1315  3288s
+step  10900  loss 0.1765  l1 0.1374  3318s
+step  11000  loss 0.1736  l1 0.1333  3349s
+step  11100  loss 0.1653  l1 0.1278  3379s
+step  11200  loss 0.1715  l1 0.1337  3409s
+step  11300  loss 0.1682  l1 0.1312  3440s
+step  11400  loss 0.1644  l1 0.1276  3470s
+step  11500  loss 0.1618  l1 0.1255  3500s
+step  11600  loss 0.1693  l1 0.1335  3531s
+step  11700  loss 0.1664  l1 0.1315  3561s
+step  11800  loss 0.1610  l1 0.1263  3591s
+step  11900  loss 0.1601  l1 0.1262  3621s
+step  12000  loss 0.1605  l1 0.1279  3652s
+step  12100  loss 0.1602  l1 0.1271  3682s
+step  12200  loss 0.1586  l1 0.1272  3712s
+step  12300  loss 0.1580  l1 0.1262  3742s
+step  12400  loss 0.1555  l1 0.1252  3773s
+step  12500  loss 0.1577  l1 0.1283  3803s
+step  12600  loss 0.1515  l1 0.1198  3833s
+step  12700  loss 0.1512  l1 0.1222  3863s
+step  12800  loss 0.1511  l1 0.1230  3893s
+step  12900  loss 0.1534  l1 0.1259  3923s
+step  13000  loss 0.1515  l1 0.1225  3953s
+step  13100  loss 0.1477  l1 0.1205  3984s
+step  13200  loss 0.1487  l1 0.1212  4014s
+step  13300  loss 0.1453  l1 0.1175  4044s
+step  13400  loss 0.1481  l1 0.1222  4075s
+step  13500  loss 0.1507  l1 0.1260  4105s
+step  13600  loss 0.1461  l1 0.1191  4135s
+step  13700  loss 0.1438  l1 0.1171  4166s
+step  13800  loss 0.1435  l1 0.1179  4196s
+step  13900  loss 0.1406  l1 0.1158  4226s
+step  14000  loss 0.1395  l1 0.1148  4256s
+step  14100  loss 0.1438  l1 0.1204  4287s
+step  14200  loss 0.1408  l1 0.1185  4317s
+step  14300  loss 0.1403  l1 0.1181  4348s
+step  14400  loss 0.1398  l1 0.1179  4378s
+step  14500  loss 0.1435  l1 0.1215  4408s
+step  14600  loss 0.1389  l1 0.1171  4438s
+step  14700  loss 0.1369  l1 0.1161  4469s
+step  14800  loss 0.1306  l1 0.1099  4499s
+step  14900  loss 0.1381  l1 0.1161  4529s
+step  15000  loss 0.1344  l1 0.1142  4560s
+step  15100  loss 0.1330  l1 0.1120  4589s
+step  15200  loss 0.1335  l1 0.1129  4619s
+step  15300  loss 0.1334  l1 0.1135  4650s
+step  15400  loss 0.1315  l1 0.1111  4680s
+step  15500  loss 0.1331  l1 0.1136  4710s
+step  15600  loss 0.1294  l1 0.1112  4740s
+step  15700  loss 0.1333  l1 0.1140  4771s
+step  15800  loss 0.1285  l1 0.1105  4801s
+step  15900  loss 0.1287  l1 0.1096  4831s
+step  16000  loss 0.1304  l1 0.1116  4862s
+step  16100  loss 0.1276  l1 0.1080  4892s
+step  16200  loss 0.1266  l1 0.1085  4922s
+step  16300  loss 0.1261  l1 0.1089  4952s
+step  16400  loss 0.1305  l1 0.1129  4982s
+step  16500  loss 0.1270  l1 0.1096  5013s
+step  16600  loss 0.1223  l1 0.1052  5043s
+step  16700  loss 0.1229  l1 0.1064  5073s
+step  16800  loss 0.1221  l1 0.1045  5104s
+step  16900  loss 0.1247  l1 0.1087  5134s
+step  17000  loss 0.1232  l1 0.1075  5164s
+step  17100  loss 0.1229  l1 0.1081  5194s
+step  17200  loss 0.1247  l1 0.1100  5225s
+step  17300  loss 0.1230  l1 0.1079  5255s
+step  17400  loss 0.1219  l1 0.1064  5285s
+step  17500  loss 0.1199  l1 0.1047  5316s
+step  17600  loss 0.1214  l1 0.1062  5346s
+step  17700  loss 0.1183  l1 0.1034  5376s
+step  17800  loss 0.1192  l1 0.1054  5406s
+step  17900  loss 0.1193  l1 0.1041  5436s
+step  18000  loss 0.1174  l1 0.1021  5466s
+step  18100  loss 0.1155  l1 0.1023  5497s
+step  18200  loss 0.1164  l1 0.1028  5527s
+step  18300  loss 0.1167  l1 0.1024  5557s
+step  18400  loss 0.1151  l1 0.1015  5588s
+step  18500  loss 0.1164  l1 0.1036  5618s
+step  18600  loss 0.1178  l1 0.1048  5648s
+step  18700  loss 0.1164  l1 0.1046  5679s
+step  18800  loss 0.1149  l1 0.1018  5709s
+step  18900  loss 0.1128  l1 0.0999  5739s
+step  19000  loss 0.1141  l1 0.1006  5770s
+step  19100  loss 0.1119  l1 0.0983  5800s
+step  19200  loss 0.1108  l1 0.0980  5830s
+step  19300  loss 0.1102  l1 0.0972  5861s
+step  19400  loss 0.1139  l1 0.1014  5891s
+step  19500  loss 0.1119  l1 0.1005  5921s
+step  19600  loss 0.1122  l1 0.1011  5952s
+step  19700  loss 0.1102  l1 0.0983  5982s
+step  19800  loss 0.1113  l1 0.1002  6012s
+step  19900  loss 0.1105  l1 0.0983  6043s
+step  20000  loss 0.1104  l1 0.0991  6073s
+episode 0: max reward 2/4  success False  (3s)
+episode 1: max reward 1/4  success False  (6s)
+episode 2: max reward 4/4  success True  (8s)
+episode 3: max reward 2/4  success False  (11s)
+episode 4: max reward 4/4  success True  (13s)
+episode 5: max reward 2/4  success False  (16s)
+episode 6: max reward 1/4  success False  (19s)
+episode 7: max reward 4/4  success True  (21s)
+episode 8: max reward 2/4  success False  (24s)
+episode 9: max reward 4/4  success True  (25s)
+episode 10: max reward 2/4  success False  (28s)
+episode 11: max reward 4/4  success True  (30s)
+episode 12: max reward 4/4  success True  (32s)
+episode 13: max reward 4/4  success True  (34s)
+episode 14: max reward 4/4  success True  (36s)
+episode 15: max reward 4/4  success True  (38s)
+episode 16: max reward 1/4  success False  (41s)
+episode 17: max reward 4/4  success True  (43s)
+episode 18: max reward 2/4  success False  (46s)
+episode 19: max reward 2/4  success False  (49s)
+episode 20: max reward 4/4  success True  (51s)
+episode 21: max reward 2/4  success False  (54s)
+episode 22: max reward 4/4  success True  (56s)
+episode 23: max reward 4/4  success True  (58s)
+episode 24: max reward 2/4  success False  (61s)
+episode 25: max reward 4/4  success True  (62s)
+episode 26: max reward 4/4  success True  (65s)
+episode 27: max reward 4/4  success True  (67s)
+episode 28: max reward 2/4  success False  (69s)
+episode 29: max reward 4/4  success True  (72s)
+episode 30: max reward 2/4  success False  (74s)
+episode 31: max reward 2/4  success False  (77s)
+episode 32: max reward 4/4  success True  (79s)
+episode 33: max reward 4/4  success True  (81s)
+episode 34: max reward 2/4  success False  (84s)
+episode 35: max reward 4/4  success True  (86s)
+episode 36: max reward 2/4  success False  (89s)
+episode 37: max reward 4/4  success True  (91s)
+episode 38: max reward 2/4  success False  (94s)
+episode 39: max reward 4/4  success True  (96s)
+episode 40: max reward 2/4  success False  (99s)
+episode 41: max reward 4/4  success True  (101s)
+episode 42: max reward 4/4  success True  (103s)
+episode 43: max reward 2/4  success False  (106s)
+episode 44: max reward 1/4  success False  (108s)
+episode 45: max reward 1/4  success False  (111s)
+episode 46: max reward 0/4  success False  (114s)
+episode 47: max reward 4/4  success True  (116s)
+episode 48: max reward 4/4  success True  (118s)
+episode 49: max reward 1/4  success False  (121s)
+videos: runs/aloha/lerobot-act-yolo26n-80000st-s1000/eval_rollouts_20000.gif, runs/aloha/lerobot-act-yolo26n-80000st-s1000/eval_rollouts_20000.mp4
+[step 20000] SUCCESS RATE 52.0%  mean max reward 2.88/4
+step  20100  loss 0.1119  l1 0.1010  6103s
+step  20200  loss 0.1073  l1 0.0967  6134s
+step  20300  loss 0.1098  l1 0.0983  6164s
+step  20400  loss 0.1082  l1 0.0966  6194s
+step  20500  loss 0.1056  l1 0.0947  6225s
+step  20600  loss 0.1069  l1 0.0962  6255s
+step  20700  loss 0.1078  l1 0.0979  6285s
+step  20800  loss 0.1065  l1 0.0959  6315s
+step  20900  loss 0.1056  l1 0.0953  6346s
+step  21000  loss 0.1052  l1 0.0956  6376s
+step  21100  loss 0.1049  l1 0.0949  6407s
+step  21200  loss 0.1041  l1 0.0944  6437s
+step  21300  loss 0.1041  l1 0.0944  6467s
+step  21400  loss 0.1038  l1 0.0939  6498s
+step  21500  loss 0.1048  l1 0.0950  6528s
+step  21600  loss 0.1049  l1 0.0951  6558s
+step  21700  loss 0.1042  l1 0.0939  6588s
+step  21800  loss 0.1040  l1 0.0944  6619s
+step  21900  loss 0.1059  l1 0.0964  6649s
+step  22000  loss 0.1019  l1 0.0932  6679s
+step  22100  loss 0.1000  l1 0.0908  6710s
+step  22200  loss 0.1043  l1 0.0956  6740s
+step  22300  loss 0.1022  l1 0.0934  6771s
+step  22400  loss 0.1037  l1 0.0941  6801s
+step  22500  loss 0.1031  l1 0.0943  6832s
+step  22600  loss 0.1006  l1 0.0915  6862s
+step  22700  loss 0.0999  l1 0.0916  6892s
+step  22800  loss 0.0998  l1 0.0914  6922s
+step  22900  loss 0.1002  l1 0.0913  6952s
+step  23000  loss 0.1022  l1 0.0941  6983s
+step  23100  loss 0.0987  l1 0.0897  7013s
+step  23200  loss 0.1004  l1 0.0917  7043s
+step  23300  loss 0.0996  l1 0.0911  7074s
+step  23400  loss 0.0976  l1 0.0890  7104s
+step  23500  loss 0.1002  l1 0.0910  7134s
+step  23600  loss 0.1004  l1 0.0920  7165s
+step  23700  loss 0.1014  l1 0.0937  7195s
+step  23800  loss 0.0999  l1 0.0922  7226s
+step  23900  loss 0.0966  l1 0.0889  7256s
+step  24000  loss 0.0959  l1 0.0885  7286s
+step  24100  loss 0.0969  l1 0.0890  7317s
+step  24200  loss 0.0965  l1 0.0893  7347s
+step  24300  loss 0.0965  l1 0.0893  7378s
+step  24400  loss 0.0947  l1 0.0870  7408s
+step  24500  loss 0.0960  l1 0.0891  7438s
+step  24600  loss 0.0964  l1 0.0888  7469s
+step  24700  loss 0.0964  l1 0.0895  7499s
+step  24800  loss 0.0943  l1 0.0869  7530s
+step  24900  loss 0.0932  l1 0.0863  7560s
+step  25000  loss 0.0962  l1 0.0892  7590s
+step  25100  loss 0.0957  l1 0.0883  7620s
+step  25200  loss 0.0922  l1 0.0850  7651s
+step  25300  loss 0.0926  l1 0.0855  7681s
+step  25400  loss 0.0913  l1 0.0847  7711s
+step  25500  loss 0.0923  l1 0.0852  7741s
+step  25600  loss 0.0923  l1 0.0855  7772s
+step  25700  loss 0.0914  l1 0.0845  7802s
+step  25800  loss 0.0937  l1 0.0871  7833s
+step  25900  loss 0.0944  l1 0.0876  7863s
+step  26000  loss 0.0920  l1 0.0851  7893s
+step  26100  loss 0.0933  l1 0.0866  7924s
+step  26200  loss 0.0932  l1 0.0871  7954s
+step  26300  loss 0.0937  l1 0.0878  7985s
+step  26400  loss 0.0914  l1 0.0852  8015s
+step  26500  loss 0.0912  l1 0.0848  8045s
+step  26600  loss 0.0905  l1 0.0842  8076s
+step  26700  loss 0.0918  l1 0.0855  8106s
+step  26800  loss 0.0914  l1 0.0850  8137s
+step  26900  loss 0.0912  l1 0.0851  8167s
+step  27000  loss 0.0911  l1 0.0851  8197s
+step  27100  loss 0.0889  l1 0.0826  8228s
+step  27200  loss 0.0885  l1 0.0824  8258s
+step  27300  loss 0.0914  l1 0.0853  8289s
+step  27400  loss 0.0899  l1 0.0842  8319s
+step  27500  loss 0.0914  l1 0.0858  8349s
+step  27600  loss 0.0877  l1 0.0822  8379s
+step  27700  loss 0.0902  l1 0.0846  8409s
+step  27800  loss 0.0877  l1 0.0816  8440s
+step  27900  loss 0.0911  l1 0.0857  8470s
+step  28000  loss 0.0861  l1 0.0800  8500s
+step  28100  loss 0.0874  l1 0.0819  8531s
+step  28200  loss 0.0866  l1 0.0809  8561s
+step  28300  loss 0.0874  l1 0.0817  8591s
+step  28400  loss 0.0851  l1 0.0795  8622s
+step  28500  loss 0.0864  l1 0.0809  8652s
+step  28600  loss 0.0873  l1 0.0818  8683s
+step  28700  loss 0.0854  l1 0.0802  8713s
+step  28800  loss 0.0880  l1 0.0827  8744s
+step  28900  loss 0.0869  l1 0.0818  8774s
+step  29000  loss 0.0869  l1 0.0815  8804s
+step  29100  loss 0.0863  l1 0.0809  8835s
+step  29200  loss 0.0868  l1 0.0814  8865s
+step  29300  loss 0.0884  l1 0.0831  8895s
+step  29400  loss 0.0865  l1 0.0810  8926s
+step  29500  loss 0.0864  l1 0.0812  8956s
+step  29600  loss 0.0869  l1 0.0824  8987s
+step  29700  loss 0.0858  l1 0.0813  9017s
+step  29800  loss 0.0838  l1 0.0791  9047s
+step  29900  loss 0.0852  l1 0.0803  9078s
+step  30000  loss 0.0845  l1 0.0793  9108s
+step  30100  loss 0.0840  l1 0.0797  9138s
+step  30200  loss 0.0823  l1 0.0776  9168s
+step  30300  loss 0.0832  l1 0.0782  9199s
+step  30400  loss 0.0842  l1 0.0797  9229s
+step  30500  loss 0.0839  l1 0.0791  9259s
+step  30600  loss 0.0831  l1 0.0783  9290s
+step  30700  loss 0.0846  l1 0.0800  9320s
+step  30800  loss 0.0851  l1 0.0802  9350s
+step  30900  loss 0.0827  l1 0.0781  9381s
+step  31000  loss 0.0847  l1 0.0794  9411s
+step  31100  loss 0.0832  l1 0.0788  9442s
+step  31200  loss 0.0810  l1 0.0767  9472s
+step  31300  loss 0.0813  l1 0.0765  9502s
+step  31400  loss 0.0822  l1 0.0776  9533s
+step  31500  loss 0.0841  l1 0.0798  9563s
+step  31600  loss 0.0820  l1 0.0780  9594s
+step  31700  loss 0.0835  l1 0.0790  9624s
+step  31800  loss 0.0824  l1 0.0781  9654s
+step  31900  loss 0.0826  l1 0.0780  9685s
+step  32000  loss 0.0810  l1 0.0763  9715s
+step  32100  loss 0.0811  l1 0.0771  9746s
+step  32200  loss 0.0802  l1 0.0758  9776s
+step  32300  loss 0.0806  l1 0.0765  9806s
+step  32400  loss 0.0814  l1 0.0770  9837s
+step  32500  loss 0.0804  l1 0.0767  9867s
+step  32600  loss 0.0801  l1 0.0760  9897s
+step  32700  loss 0.0839  l1 0.0802  9927s
+step  32800  loss 0.0780  l1 0.0741  9957s
+step  32900  loss 0.0794  l1 0.0753  9988s
+step  33000  loss 0.0813  l1 0.0774  10018s
+step  33100  loss 0.0802  l1 0.0761  10049s
+step  33200  loss 0.0792  l1 0.0753  10079s
+step  33300  loss 0.0797  l1 0.0758  10109s
+step  33400  loss 0.0804  l1 0.0764  10139s
+step  33500  loss 0.0810  l1 0.0774  10169s
+step  33600  loss 0.0792  l1 0.0749  10199s
+step  33700  loss 0.0775  l1 0.0734  10229s
+step  33800  loss 0.0798  l1 0.0760  10259s
+step  33900  loss 0.0765  l1 0.0724  10290s
+step  34000  loss 0.0790  l1 0.0754  10320s
+step  34100  loss 0.0795  l1 0.0759  10350s
+step  34200  loss 0.0787  l1 0.0745  10381s
+step  34300  loss 0.0790  l1 0.0754  10411s
+step  34400  loss 0.0781  l1 0.0737  10441s
+step  34500  loss 0.0786  l1 0.0747  10472s
+step  34600  loss 0.0765  l1 0.0725  10502s
+step  34700  loss 0.0763  l1 0.0725  10532s
+step  34800  loss 0.0784  l1 0.0751  10562s
+step  34900  loss 0.0772  l1 0.0736  10593s
+step  35000  loss 0.0788  l1 0.0749  10623s
+step  35100  loss 0.0772  l1 0.0733  10653s
+step  35200  loss 0.0755  l1 0.0717  10683s
+step  35300  loss 0.0766  l1 0.0728  10713s
+step  35400  loss 0.0772  l1 0.0737  10743s
+step  35500  loss 0.0763  l1 0.0727  10773s
+step  35600  loss 0.0765  l1 0.0733  10804s
+step  35700  loss 0.0772  l1 0.0738  10834s
+step  35800  loss 0.0772  l1 0.0736  10864s
+step  35900  loss 0.0765  l1 0.0732  10894s
+step  36000  loss 0.0755  l1 0.0720  10924s
+step  36100  loss 0.0772  l1 0.0732  10955s
+step  36200  loss 0.0757  l1 0.0724  10985s
+step  36300  loss 0.0747  l1 0.0712  11016s
+step  36400  loss 0.0749  l1 0.0718  11047s
+step  36500  loss 0.0765  l1 0.0736  11077s
+step  36600  loss 0.0734  l1 0.0703  11108s
+step  36700  loss 0.0768  l1 0.0735  11138s
+step  36800  loss 0.0763  l1 0.0727  11168s
+step  36900  loss 0.0750  l1 0.0715  11198s
+step  37000  loss 0.0740  l1 0.0710  11228s
+step  37100  loss 0.0765  l1 0.0732  11257s
+step  37200  loss 0.0747  l1 0.0713  11287s
+step  37300  loss 0.0770  l1 0.0738  11317s
+step  37400  loss 0.0756  l1 0.0725  11347s
+step  37500  loss 0.0742  l1 0.0711  11377s
+step  37600  loss 0.0737  l1 0.0706  11407s
+step  37700  loss 0.0759  l1 0.0728  11438s
+step  37800  loss 0.0749  l1 0.0715  11468s
+step  37900  loss 0.0740  l1 0.0709  11499s
+step  38000  loss 0.0735  l1 0.0705  11530s
+step  38100  loss 0.0731  l1 0.0701  11561s
+step  38200  loss 0.0711  l1 0.0678  11592s
+step  38300  loss 0.0729  l1 0.0696  11622s
+step  38400  loss 0.0731  l1 0.0700  11653s
+step  38500  loss 0.0720  l1 0.0689  11684s
+step  38600  loss 0.0734  l1 0.0701  11715s
+step  38700  loss 0.0731  l1 0.0701  11746s
+step  38800  loss 0.0724  l1 0.0695  11777s
+step  38900  loss 0.0725  l1 0.0695  11808s
+step  39000  loss 0.0713  l1 0.0682  11839s
+step  39100  loss 0.0732  l1 0.0701  11870s
+step  39200  loss 0.0722  l1 0.0691  11900s
+step  39300  loss 0.0732  l1 0.0698  11930s
+step  39400  loss 0.0730  l1 0.0700  11961s
+step  39500  loss 0.0722  l1 0.0694  11991s
+step  39600  loss 0.0728  l1 0.0700  12021s
+step  39700  loss 0.0724  l1 0.0697  12051s
+step  39800  loss 0.0718  l1 0.0691  12081s
+step  39900  loss 0.0718  l1 0.0690  12112s
+step  40000  loss 0.0714  l1 0.0685  12142s
+episode 0: max reward 2/4  success False  (3s)
+episode 1: max reward 4/4  success True  (5s)
+episode 2: max reward 4/4  success True  (7s)
+episode 3: max reward 2/4  success False  (10s)
+episode 4: max reward 4/4  success True  (12s)
+episode 5: max reward 1/4  success False  (15s)
+episode 6: max reward 4/4  success True  (16s)
+episode 7: max reward 4/4  success True  (18s)
+episode 8: max reward 4/4  success True  (21s)
+episode 9: max reward 4/4  success True  (23s)
+episode 10: max reward 4/4  success True  (24s)
+episode 11: max reward 2/4  success False  (27s)
+episode 12: max reward 4/4  success True  (29s)
+episode 13: max reward 4/4  success True  (31s)
+episode 14: max reward 0/4  success False  (34s)
+episode 15: max reward 2/4  success False  (37s)
+episode 16: max reward 4/4  success True  (39s)
+episode 17: max reward 4/4  success True  (41s)
+episode 18: max reward 4/4  success True  (44s)
+episode 19: max reward 0/4  success False  (46s)
+episode 20: max reward 4/4  success True  (48s)
+episode 21: max reward 4/4  success True  (50s)
+episode 22: max reward 4/4  success True  (53s)
+episode 23: max reward 4/4  success True  (55s)
+episode 24: max reward 2/4  success False  (58s)
+episode 25: max reward 4/4  success True  (59s)
+episode 26: max reward 2/4  success False  (62s)
+episode 27: max reward 2/4  success False  (65s)
+episode 28: max reward 4/4  success True  (67s)
+episode 29: max reward 4/4  success True  (69s)
+episode 30: max reward 2/4  success False  (72s)
+episode 31: max reward 4/4  success True  (74s)
+episode 32: max reward 4/4  success True  (76s)
+episode 33: max reward 0/4  success False  (78s)
+episode 34: max reward 2/4  success False  (81s)
+episode 35: max reward 4/4  success True  (83s)
+episode 36: max reward 2/4  success False  (86s)
+episode 37: max reward 4/4  success True  (88s)
+episode 38: max reward 4/4  success True  (90s)
+episode 39: max reward 4/4  success True  (92s)
+episode 40: max reward 2/4  success False  (95s)
+episode 41: max reward 4/4  success True  (97s)
+episode 42: max reward 4/4  success True  (99s)
+episode 43: max reward 4/4  success True  (101s)
+episode 44: max reward 4/4  success True  (103s)
+episode 45: max reward 1/4  success False  (106s)
+episode 46: max reward 4/4  success True  (108s)
+episode 47: max reward 4/4  success True  (110s)
+episode 48: max reward 4/4  success True  (112s)
+episode 49: max reward 2/4  success False  (115s)
+videos: runs/aloha/lerobot-act-yolo26n-80000st-s1000/eval_rollouts_40000.gif, runs/aloha/lerobot-act-yolo26n-80000st-s1000/eval_rollouts_40000.mp4
+[step 40000] SUCCESS RATE 66.0%  mean max reward 3.16/4
+step  40100  loss 0.0694  l1 0.0667  12172s
+step  40200  loss 0.0700  l1 0.0672  12201s
+step  40300  loss 0.0721  l1 0.0695  12231s
+step  40400  loss 0.0705  l1 0.0677  12261s
+step  40500  loss 0.0701  l1 0.0675  12291s
+step  40600  loss 0.0705  l1 0.0677  12321s
+step  40700  loss 0.0707  l1 0.0680  12352s
+step  40800  loss 0.0707  l1 0.0682  12382s
+step  40900  loss 0.0715  l1 0.0688  12412s
+step  41000  loss 0.0705  l1 0.0675  12442s
+step  41100  loss 0.0707  l1 0.0680  12472s
+step  41200  loss 0.0685  l1 0.0656  12502s
+step  41300  loss 0.0702  l1 0.0676  12532s
+step  41400  loss 0.0704  l1 0.0676  12562s
+step  41500  loss 0.0688  l1 0.0660  12593s
+step  41600  loss 0.0708  l1 0.0684  12623s
+step  41700  loss 0.0702  l1 0.0676  12653s
+step  41800  loss 0.0714  l1 0.0687  12683s
+step  41900  loss 0.0719  l1 0.0692  12713s
+step  42000  loss 0.0704  l1 0.0676  12744s
+step  42100  loss 0.0680  l1 0.0653  12774s
+step  42200  loss 0.0694  l1 0.0670  12804s
+step  42300  loss 0.0687  l1 0.0657  12834s
+step  42400  loss 0.0702  l1 0.0676  12864s
+step  42500  loss 0.0698  l1 0.0671  12894s
+step  42600  loss 0.0684  l1 0.0660  12924s
+step  42700  loss 0.0691  l1 0.0665  12954s
+step  42800  loss 0.0700  l1 0.0675  12984s
+step  42900  loss 0.0678  l1 0.0651  13014s
+step  43000  loss 0.0671  l1 0.0649  13044s
+step  43100  loss 0.0684  l1 0.0657  13074s
+step  43200  loss 0.0704  l1 0.0681  13104s
+step  43300  loss 0.0693  l1 0.0666  13134s
+step  43400  loss 0.0699  l1 0.0675  13164s
+step  43500  loss 0.0698  l1 0.0673  13194s
+step  43600  loss 0.0692  l1 0.0669  13224s
+step  43700  loss 0.0675  l1 0.0650  13255s
+step  43800  loss 0.0685  l1 0.0662  13285s
+step  43900  loss 0.0689  l1 0.0664  13315s
+step  44000  loss 0.0682  l1 0.0659  13345s
+step  44100  loss 0.0683  l1 0.0659  13375s
+step  44200  loss 0.0667  l1 0.0640  13405s
+step  44300  loss 0.0677  l1 0.0652  13436s
+step  44400  loss 0.0675  l1 0.0651  13466s
+step  44500  loss 0.0677  l1 0.0654  13496s
+step  44600  loss 0.0689  l1 0.0662  13526s
+step  44700  loss 0.0667  l1 0.0643  13556s
+step  44800  loss 0.0684  l1 0.0658  13586s
+step  44900  loss 0.0692  l1 0.0668  13616s
+step  45000  loss 0.0662  l1 0.0637  13646s
+step  45100  loss 0.0659  l1 0.0635  13676s
+step  45200  loss 0.0659  l1 0.0637  13706s
+step  45300  loss 0.0663  l1 0.0637  13735s
+step  45400  loss 0.0670  l1 0.0648  13765s
+step  45500  loss 0.0678  l1 0.0656  13796s
+step  45600  loss 0.0665  l1 0.0642  13826s
+step  45700  loss 0.0675  l1 0.0654  13857s
+step  45800  loss 0.0664  l1 0.0639  13888s
+step  45900  loss 0.0675  l1 0.0653  13919s
+step  46000  loss 0.0659  l1 0.0637  13949s
+step  46100  loss 0.0666  l1 0.0644  13979s
+step  46200  loss 0.0666  l1 0.0644  14009s
+step  46300  loss 0.0667  l1 0.0646  14039s
+step  46400  loss 0.0665  l1 0.0643  14070s
+step  46500  loss 0.0645  l1 0.0621  14100s
+step  46600  loss 0.0670  l1 0.0648  14130s
+step  46700  loss 0.0649  l1 0.0625  14160s
+step  46800  loss 0.0655  l1 0.0633  14190s
+step  46900  loss 0.0661  l1 0.0639  14220s
+step  47000  loss 0.0644  l1 0.0625  14250s
+step  47100  loss 0.0635  l1 0.0612  14281s
+step  47200  loss 0.0664  l1 0.0642  14311s
+step  47300  loss 0.0648  l1 0.0626  14341s
+step  47400  loss 0.0672  l1 0.0652  14371s
+step  47500  loss 0.0655  l1 0.0635  14401s
+step  47600  loss 0.0645  l1 0.0626  14431s
+step  47700  loss 0.0654  l1 0.0634  14461s
+step  47800  loss 0.0657  l1 0.0638  14490s
+step  47900  loss 0.0644  l1 0.0624  14520s
+step  48000  loss 0.0637  l1 0.0614  14551s
+step  48100  loss 0.0650  l1 0.0630  14581s
+step  48200  loss 0.0657  l1 0.0636  14611s
+step  48300  loss 0.0655  l1 0.0635  14641s
+step  48400  loss 0.0629  l1 0.0607  14671s
+step  48500  loss 0.0643  l1 0.0622  14701s
+step  48600  loss 0.0642  l1 0.0620  14732s
+step  48700  loss 0.0639  l1 0.0619  14762s
+step  48800  loss 0.0653  l1 0.0634  14792s
+step  48900  loss 0.0643  l1 0.0622  14822s
+step  49000  loss 0.0641  l1 0.0618  14852s
+step  49100  loss 0.0634  l1 0.0614  14882s
+step  49200  loss 0.0636  l1 0.0615  14912s
+step  49300  loss 0.0636  l1 0.0616  14942s
+step  49400  loss 0.0635  l1 0.0617  14973s
+step  49500  loss 0.0627  l1 0.0609  15003s
+step  49600  loss 0.0635  l1 0.0614  15033s
+step  49700  loss 0.0644  l1 0.0622  15069s
+step  49800  loss 0.0641  l1 0.0619  15099s
+step  49900  loss 0.0656  l1 0.0634  15129s
+step  50000  loss 0.0654  l1 0.0635  15159s
+step  50100  loss 0.0648  l1 0.0629  15189s
+step  50200  loss 0.0647  l1 0.0627  15219s
+step  50300  loss 0.0621  l1 0.0601  15249s
+step  50400  loss 0.0635  l1 0.0614  15279s
+step  50500  loss 0.0631  l1 0.0613  15309s
+step  50600  loss 0.0629  l1 0.0610  15339s
+step  50700  loss 0.0640  l1 0.0621  15369s
+step  50800  loss 0.0622  l1 0.0602  15400s
+step  50900  loss 0.0628  l1 0.0610  15430s
+step  51000  loss 0.0615  l1 0.0597  15460s
+step  51100  loss 0.0636  l1 0.0615  15490s
+step  51200  loss 0.0608  l1 0.0590  15520s
+step  51300  loss 0.0650  l1 0.0631  15550s
+step  51400  loss 0.0637  l1 0.0619  15580s
+step  51500  loss 0.0638  l1 0.0622  15611s
+step  51600  loss 0.0624  l1 0.0605  15641s
+step  51700  loss 0.0628  l1 0.0609  15671s
+step  51800  loss 0.0627  l1 0.0611  15701s
+step  51900  loss 0.0620  l1 0.0603  15731s
+step  52000  loss 0.0620  l1 0.0601  15761s
+step  52100  loss 0.0623  l1 0.0605  15791s
+step  52200  loss 0.0619  l1 0.0599  15822s
+step  52300  loss 0.0625  l1 0.0607  15852s
+step  52400  loss 0.0624  l1 0.0605  15882s
+step  52500  loss 0.0626  l1 0.0606  15912s
+step  52600  loss 0.0623  l1 0.0606  15942s
+step  52700  loss 0.0615  l1 0.0595  15972s
+step  52800  loss 0.0611  l1 0.0595  16002s
+step  52900  loss 0.0626  l1 0.0608  16032s
+step  53000  loss 0.0618  l1 0.0598  16062s
+step  53100  loss 0.0626  l1 0.0606  16092s
+step  53200  loss 0.0620  l1 0.0602  16122s
+step  53300  loss 0.0623  l1 0.0606  16153s
+step  53400  loss 0.0599  l1 0.0583  16183s
+step  53500  loss 0.0609  l1 0.0593  16213s
+step  53600  loss 0.0625  l1 0.0609  16243s
+step  53700  loss 0.0606  l1 0.0589  16273s
+step  53800  loss 0.0604  l1 0.0586  16303s
+step  53900  loss 0.0594  l1 0.0576  16333s
+step  54000  loss 0.0623  l1 0.0605  16364s
+step  54100  loss 0.0612  l1 0.0596  16394s
+step  54200  loss 0.0590  l1 0.0572  16424s
+step  54300  loss 0.0591  l1 0.0574  16454s
+step  54400  loss 0.0621  l1 0.0605  16484s
+step  54500  loss 0.0618  l1 0.0599  16515s
+step  54600  loss 0.0601  l1 0.0584  16545s
+step  54700  loss 0.0599  l1 0.0583  16575s
+step  54800  loss 0.0612  l1 0.0595  16605s
+step  54900  loss 0.0595  l1 0.0578  16635s
+step  55000  loss 0.0601  l1 0.0584  16665s
+step  55100  loss 0.0613  l1 0.0596  16695s
+step  55200  loss 0.0591  l1 0.0573  16725s
+step  55300  loss 0.0602  l1 0.0583  16756s
+step  55400  loss 0.0602  l1 0.0586  16786s
+step  55500  loss 0.0607  l1 0.0588  16817s
+step  55600  loss 0.0606  l1 0.0589  16848s
+step  55700  loss 0.0602  l1 0.0587  16878s
+step  55800  loss 0.0587  l1 0.0570  16908s
+step  55900  loss 0.0597  l1 0.0580  16939s
+step  56000  loss 0.0594  l1 0.0577  16969s
+step  56100  loss 0.0598  l1 0.0583  16999s
+step  56200  loss 0.0606  l1 0.0591  17029s
+step  56300  loss 0.0600  l1 0.0584  17059s
+step  56400  loss 0.0585  l1 0.0568  17090s
+step  56500  loss 0.0600  l1 0.0584  17120s
+step  56600  loss 0.0609  l1 0.0592  17150s
+step  56700  loss 0.0600  l1 0.0584  17180s
+step  56800  loss 0.0580  l1 0.0563  17211s
+step  56900  loss 0.0583  l1 0.0568  17241s
+step  57000  loss 0.0593  l1 0.0577  17271s
+step  57100  loss 0.0596  l1 0.0578  17301s
+step  57200  loss 0.0609  l1 0.0594  17331s
+step  57300  loss 0.0608  l1 0.0595  17361s
+step  57400  loss 0.0583  l1 0.0567  17392s
+step  57500  loss 0.0613  l1 0.0598  17422s
+step  57600  loss 0.0587  l1 0.0571  17452s
+step  57700  loss 0.0581  l1 0.0564  17481s
+step  57800  loss 0.0583  l1 0.0568  17512s
+step  57900  loss 0.0585  l1 0.0568  17542s
+step  58000  loss 0.0589  l1 0.0574  17572s
+step  58100  loss 0.0604  l1 0.0588  17602s
+step  58200  loss 0.0569  l1 0.0553  17632s
+step  58300  loss 0.0585  l1 0.0570  17662s
+step  58400  loss 0.0577  l1 0.0562  17692s
+step  58500  loss 0.0591  l1 0.0575  17722s
+step  58600  loss 0.0613  l1 0.0597  17753s
+step  58700  loss 0.0582  l1 0.0567  17783s
+step  58800  loss 0.0568  l1 0.0554  17813s
+step  58900  loss 0.0586  l1 0.0571  17843s
+step  59000  loss 0.0563  l1 0.0548  17874s
+step  59100  loss 0.0573  l1 0.0558  17904s
+step  59200  loss 0.0579  l1 0.0564  17934s
+step  59300  loss 0.0580  l1 0.0564  17964s
+step  59400  loss 0.0591  l1 0.0577  17994s
+step  59500  loss 0.0588  l1 0.0574  18024s
+step  59600  loss 0.0575  l1 0.0559  18055s
+step  59700  loss 0.0584  l1 0.0570  18085s
+step  59800  loss 0.0569  l1 0.0555  18115s
+step  59900  loss 0.0558  l1 0.0542  18145s
+step  60000  loss 0.0587  l1 0.0573  18175s
+episode 0: max reward 4/4  success True  (2s)
+episode 1: max reward 4/4  success True  (4s)
+episode 2: max reward 1/4  success False  (6s)
+episode 3: max reward 2/4  success False  (9s)
+episode 4: max reward 4/4  success True  (11s)
+episode 5: max reward 4/4  success True  (14s)
+episode 6: max reward 4/4  success True  (15s)
+episode 7: max reward 4/4  success True  (17s)
+episode 8: max reward 4/4  success True  (20s)
+episode 9: max reward 4/4  success True  (21s)
+episode 10: max reward 4/4  success True  (23s)
+episode 11: max reward 2/4  success False  (26s)
+episode 12: max reward 4/4  success True  (28s)
+episode 13: max reward 4/4  success True  (30s)
+episode 14: max reward 4/4  success True  (32s)
+episode 15: max reward 1/4  success False  (35s)
+episode 16: max reward 4/4  success True  (38s)
+episode 17: max reward 4/4  success True  (40s)
+episode 18: max reward 2/4  success False  (43s)
+episode 19: max reward 4/4  success True  (44s)
+episode 20: max reward 4/4  success True  (46s)
+episode 21: max reward 4/4  success True  (48s)
+episode 22: max reward 4/4  success True  (50s)
+episode 23: max reward 2/4  success False  (53s)
+episode 24: max reward 4/4  success True  (56s)
+episode 25: max reward 4/4  success True  (57s)
+episode 26: max reward 4/4  success True  (59s)
+episode 27: max reward 4/4  success True  (61s)
+episode 28: max reward 4/4  success True  (63s)
+episode 29: max reward 4/4  success True  (65s)
+episode 30: max reward 4/4  success True  (67s)
+episode 31: max reward 4/4  success True  (69s)
+episode 32: max reward 4/4  success True  (71s)
+episode 33: max reward 4/4  success True  (73s)
+episode 34: max reward 2/4  success False  (76s)
+episode 35: max reward 4/4  success True  (78s)
+episode 36: max reward 2/4  success False  (81s)
+episode 37: max reward 4/4  success True  (83s)
+episode 38: max reward 4/4  success True  (85s)
+episode 39: max reward 4/4  success True  (87s)
+episode 40: max reward 1/4  success False  (90s)
+episode 41: max reward 4/4  success True  (92s)
+episode 42: max reward 0/4  success False  (95s)
+episode 43: max reward 2/4  success False  (98s)
+episode 44: max reward 2/4  success False  (101s)
+episode 45: max reward 1/4  success False  (104s)
+episode 46: max reward 2/4  success False  (106s)
+episode 47: max reward 4/4  success True  (109s)
+episode 48: max reward 4/4  success True  (111s)
+episode 49: max reward 2/4  success False  (114s)
+videos: runs/aloha/lerobot-act-yolo26n-80000st-s1000/eval_rollouts_60000.gif, runs/aloha/lerobot-act-yolo26n-80000st-s1000/eval_rollouts_60000.mp4
+[step 60000] SUCCESS RATE 70.0%  mean max reward 3.28/4
+step  60100  loss 0.0572  l1 0.0557  18205s
+step  60200  loss 0.0576  l1 0.0560  18235s
+step  60300  loss 0.0580  l1 0.0566  18265s
+step  60400  loss 0.0578  l1 0.0564  18295s
+step  60500  loss 0.0574  l1 0.0561  18325s
+step  60600  loss 0.0562  l1 0.0547  18355s
+step  60700  loss 0.0574  l1 0.0558  18386s
+step  60800  loss 0.0573  l1 0.0560  18416s
+step  60900  loss 0.0580  l1 0.0567  18446s
+step  61000  loss 0.0566  l1 0.0552  18476s
+step  61100  loss 0.0571  l1 0.0556  18506s
+step  61200  loss 0.0576  l1 0.0563  18536s
+step  61300  loss 0.0569  l1 0.0555  18566s
+step  61400  loss 0.0573  l1 0.0558  18597s
+step  61500  loss 0.0572  l1 0.0556  18627s
+step  61600  loss 0.0581  l1 0.0568  18657s
+step  61700  loss 0.0586  l1 0.0573  18687s
+step  61800  loss 0.0564  l1 0.0550  18717s
+step  61900  loss 0.0561  l1 0.0546  18747s
+step  62000  loss 0.0563  l1 0.0548  18777s
+step  62100  loss 0.0557  l1 0.0543  18807s
+step  62200  loss 0.0562  l1 0.0550  18838s
+step  62300  loss 0.0560  l1 0.0547  18868s
+step  62400  loss 0.0556  l1 0.0542  18898s
+step  62500  loss 0.0564  l1 0.0550  18928s
+step  62600  loss 0.0552  l1 0.0538  18958s
+step  62700  loss 0.0557  l1 0.0542  18988s
+step  62800  loss 0.0530  l1 0.0514  19018s
+step  62900  loss 0.0548  l1 0.0533  19048s
+step  63000  loss 0.0575  l1 0.0563  19078s
+step  63100  loss 0.0570  l1 0.0558  19108s
+step  63200  loss 0.0545  l1 0.0531  19138s
+step  63300  loss 0.0568  l1 0.0554  19168s
+step  63400  loss 0.0574  l1 0.0559  19198s
+step  63500  loss 0.0558  l1 0.0546  19228s
+step  63600  loss 0.0549  l1 0.0536  19258s
+step  63700  loss 0.0553  l1 0.0542  19288s
+step  63800  loss 0.0556  l1 0.0543  19318s
+step  63900  loss 0.0539  l1 0.0527  19348s
+step  64000  loss 0.0559  l1 0.0546  19378s
+step  64100  loss 0.0538  l1 0.0523  19408s
+step  64200  loss 0.0548  l1 0.0535  19438s
+step  64300  loss 0.0559  l1 0.0547  19468s
+step  64400  loss 0.0558  l1 0.0545  19498s
+step  64500  loss 0.0575  l1 0.0562  19528s
+step  64600  loss 0.0572  l1 0.0559  19559s
+step  64700  loss 0.0556  l1 0.0542  19589s
+step  64800  loss 0.0557  l1 0.0543  19619s
+step  64900  loss 0.0564  l1 0.0551  19649s
+step  65000  loss 0.0564  l1 0.0551  19679s
+step  65100  loss 0.0558  l1 0.0546  19709s
+step  65200  loss 0.0556  l1 0.0543  19739s
+step  65300  loss 0.0549  l1 0.0537  19769s
+step  65400  loss 0.0556  l1 0.0543  19799s
+step  65500  loss 0.0552  l1 0.0539  19829s
+step  65600  loss 0.0564  l1 0.0553  19859s
+step  65700  loss 0.0555  l1 0.0542  19889s
+step  65800  loss 0.0570  l1 0.0557  19919s
+step  65900  loss 0.0550  l1 0.0534  19950s
+step  66000  loss 0.0534  l1 0.0521  19980s
+step  66100  loss 0.0554  l1 0.0541  20010s
+step  66200  loss 0.0550  l1 0.0538  20040s
+step  66300  loss 0.0537  l1 0.0524  20070s
+step  66400  loss 0.0539  l1 0.0527  20100s
+step  66500  loss 0.0547  l1 0.0536  20130s
+step  66600  loss 0.0539  l1 0.0528  20161s
+step  66700  loss 0.0531  l1 0.0520  20191s
+step  66800  loss 0.0541  l1 0.0529  20221s
+step  66900  loss 0.0546  l1 0.0534  20251s
+step  67000  loss 0.0531  l1 0.0517  20281s
+step  67100  loss 0.0537  l1 0.0523  20311s
+step  67200  loss 0.0544  l1 0.0531  20342s
+step  67300  loss 0.0553  l1 0.0541  20372s
+step  67400  loss 0.0535  l1 0.0522  20402s
+step  67500  loss 0.0533  l1 0.0521  20432s
+step  67600  loss 0.0546  l1 0.0534  20462s
+step  67700  loss 0.0539  l1 0.0527  20492s
+step  67800  loss 0.0528  l1 0.0516  20522s
+step  67900  loss 0.0533  l1 0.0520  20552s
+step  68000  loss 0.0539  l1 0.0527  20582s
+step  68100  loss 0.0534  l1 0.0523  20612s
+step  68200  loss 0.0546  l1 0.0535  20642s
+step  68300  loss 0.0543  l1 0.0531  20672s
+step  68400  loss 0.0525  l1 0.0514  20702s
+step  68500  loss 0.0538  l1 0.0526  20733s
+step  68600  loss 0.0539  l1 0.0526  20763s
+step  68700  loss 0.0542  l1 0.0530  20793s
+step  68800  loss 0.0522  l1 0.0511  20823s
+step  68900  loss 0.0536  l1 0.0523  20853s
+step  69000  loss 0.0530  l1 0.0519  20883s
+step  69100  loss 0.0537  l1 0.0525  20914s
+step  69200  loss 0.0539  l1 0.0528  20944s
+step  69300  loss 0.0553  l1 0.0541  20974s
+step  69400  loss 0.0547  l1 0.0536  21004s
+step  69500  loss 0.0547  l1 0.0536  21034s
+step  69600  loss 0.0540  l1 0.0526  21065s
+step  69700  loss 0.0539  l1 0.0528  21095s
+step  69800  loss 0.0525  l1 0.0514  21125s
+step  69900  loss 0.0535  l1 0.0522  21155s
+step  70000  loss 0.0520  l1 0.0508  21185s
+step  70100  loss 0.0509  l1 0.0499  21215s
+step  70200  loss 0.0523  l1 0.0513  21245s
+step  70300  loss 0.0516  l1 0.0504  21275s
+step  70400  loss 0.0518  l1 0.0506  21305s
+step  70500  loss 0.0527  l1 0.0516  21335s
+step  70600  loss 0.0527  l1 0.0515  21365s
+step  70700  loss 0.0524  l1 0.0512  21395s
+step  70800  loss 0.0525  l1 0.0514  21425s
+step  70900  loss 0.0530  l1 0.0520  21455s
+step  71000  loss 0.0524  l1 0.0513  21486s
+step  71100  loss 0.0535  l1 0.0524  21516s
+step  71200  loss 0.0514  l1 0.0502  21546s
+step  71300  loss 0.0509  l1 0.0499  21576s
+step  71400  loss 0.0529  l1 0.0518  21606s
+step  71500  loss 0.0531  l1 0.0521  21636s
+step  71600  loss 0.0543  l1 0.0531  21667s
+step  71700  loss 0.0526  l1 0.0515  21697s
+step  71800  loss 0.0527  l1 0.0517  21727s
+step  71900  loss 0.0523  l1 0.0511  21757s
+step  72000  loss 0.0526  l1 0.0514  21787s
+step  72100  loss 0.0519  l1 0.0508  21818s
+step  72200  loss 0.0537  l1 0.0527  21848s
+step  72300  loss 0.0527  l1 0.0516  21878s
+step  72400  loss 0.0515  l1 0.0504  21908s
+step  72500  loss 0.0525  l1 0.0512  21938s
+step  72600  loss 0.0526  l1 0.0515  21968s
+step  72700  loss 0.0524  l1 0.0513  21998s
+step  72800  loss 0.0519  l1 0.0508  22028s
+step  72900  loss 0.0534  l1 0.0524  22057s
+step  73000  loss 0.0517  l1 0.0507  22088s
+step  73100  loss 0.0510  l1 0.0500  22118s
+step  73200  loss 0.0523  l1 0.0511  22148s
+step  73300  loss 0.0514  l1 0.0502  22178s
+step  73400  loss 0.0507  l1 0.0496  22208s
+step  73500  loss 0.0516  l1 0.0506  22238s
+step  73600  loss 0.0514  l1 0.0504  22269s
+step  73700  loss 0.0514  l1 0.0504  22299s
+step  73800  loss 0.0517  l1 0.0506  22329s
+step  73900  loss 0.0514  l1 0.0503  22359s
+step  74000  loss 0.0518  l1 0.0508  22389s
+step  74100  loss 0.0511  l1 0.0501  22419s
+step  74200  loss 0.0537  l1 0.0528  22449s
+step  74300  loss 0.0515  l1 0.0505  22479s
+step  74400  loss 0.0516  l1 0.0505  22510s
+step  74500  loss 0.0514  l1 0.0504  22541s
+step  74600  loss 0.0514  l1 0.0504  22571s
+step  74700  loss 0.0512  l1 0.0501  22602s
+step  74800  loss 0.0515  l1 0.0504  22633s
+step  74900  loss 0.0507  l1 0.0497  22663s
+step  75000  loss 0.0506  l1 0.0496  22693s
+step  75100  loss 0.0524  l1 0.0514  22723s
+step  75200  loss 0.0511  l1 0.0500  22753s
+step  75300  loss 0.0502  l1 0.0492  22782s
+step  75400  loss 0.0501  l1 0.0490  22812s
+step  75500  loss 0.0509  l1 0.0499  22842s
+step  75600  loss 0.0508  l1 0.0497  22873s
+step  75700  loss 0.0518  l1 0.0506  22903s
+step  75800  loss 0.0528  l1 0.0518  22933s
+step  75900  loss 0.0503  l1 0.0493  22963s
+step  76000  loss 0.0513  l1 0.0502  22993s
+step  76100  loss 0.0502  l1 0.0491  23024s
+step  76200  loss 0.0518  l1 0.0508  23054s
+step  76300  loss 0.0509  l1 0.0500  23084s
+step  76400  loss 0.0513  l1 0.0504  23114s
+step  76500  loss 0.0511  l1 0.0500  23144s
+step  76600  loss 0.0504  l1 0.0494  23175s
+step  76700  loss 0.0503  l1 0.0492  23205s
+step  76800  loss 0.0518  l1 0.0509  23235s
+step  76900  loss 0.0505  l1 0.0496  23265s
+step  77000  loss 0.0510  l1 0.0500  23295s
+step  77100  loss 0.0494  l1 0.0485  23325s
+step  77200  loss 0.0511  l1 0.0499  23355s
+step  77300  loss 0.0509  l1 0.0498  23385s
+step  77400  loss 0.0494  l1 0.0485  23416s
+step  77500  loss 0.0504  l1 0.0494  23446s
+step  77600  loss 0.0489  l1 0.0478  23476s
+step  77700  loss 0.0496  l1 0.0485  23506s
+step  77800  loss 0.0509  l1 0.0499  23535s
+step  77900  loss 0.0500  l1 0.0491  23565s
+step  78000  loss 0.0500  l1 0.0490  23596s
+step  78100  loss 0.0503  l1 0.0494  23626s
+step  78200  loss 0.0499  l1 0.0491  23656s
+step  78300  loss 0.0510  l1 0.0502  23686s
+step  78400  loss 0.0504  l1 0.0494  23716s
+step  78500  loss 0.0508  l1 0.0498  23747s
+step  78600  loss 0.0487  l1 0.0478  23777s
+step  78700  loss 0.0496  l1 0.0486  23807s
+step  78800  loss 0.0506  l1 0.0498  23837s
+step  78900  loss 0.0505  l1 0.0497  23867s
+step  79000  loss 0.0492  l1 0.0484  23897s
+step  79100  loss 0.0481  l1 0.0471  23927s
+step  79200  loss 0.0499  l1 0.0488  23958s
+step  79300  loss 0.0511  l1 0.0501  23988s
+step  79400  loss 0.0485  l1 0.0475  24018s
+step  79500  loss 0.0491  l1 0.0483  24048s
+step  79600  loss 0.0492  l1 0.0482  24078s
+step  79700  loss 0.0509  l1 0.0499  24108s
+step  79800  loss 0.0504  l1 0.0496  24138s
+step  79900  loss 0.0492  l1 0.0483  24169s
+step  80000  loss 0.0504  l1 0.0493  24199s
+episode 0: max reward 4/4  success True  (2s)
+episode 1: max reward 4/4  success True  (4s)
+episode 2: max reward 1/4  success False  (7s)
+episode 3: max reward 2/4  success False  (9s)
+episode 4: max reward 4/4  success True  (12s)
+episode 5: max reward 1/4  success False  (14s)
+episode 6: max reward 4/4  success True  (16s)
+episode 7: max reward 4/4  success True  (18s)
+episode 8: max reward 4/4  success True  (21s)
+episode 9: max reward 4/4  success True  (22s)
+episode 10: max reward 1/4  success False  (25s)
+episode 11: max reward 4/4  success True  (27s)
+episode 12: max reward 4/4  success True  (30s)
+episode 13: max reward 1/4  success False  (33s)
+episode 14: max reward 4/4  success True  (35s)
+episode 15: max reward 4/4  success True  (37s)
+episode 16: max reward 2/4  success False  (39s)
+episode 17: max reward 4/4  success True  (41s)
+episode 18: max reward 4/4  success True  (44s)
+episode 19: max reward 2/4  success False  (47s)
+episode 20: max reward 1/4  success False  (49s)
+episode 21: max reward 4/4  success True  (51s)
+episode 22: max reward 4/4  success True  (53s)
+episode 23: max reward 4/4  success True  (56s)
+episode 24: max reward 4/4  success True  (58s)
+episode 25: max reward 4/4  success True  (60s)
+episode 26: max reward 4/4  success True  (62s)
+episode 27: max reward 2/4  success False  (65s)
+episode 28: max reward 1/4  success False  (68s)
+episode 29: max reward 4/4  success True  (70s)
+episode 30: max reward 4/4  success True  (72s)
+episode 31: max reward 4/4  success True  (74s)
+episode 32: max reward 4/4  success True  (76s)
+episode 33: max reward 4/4  success True  (77s)
+episode 34: max reward 4/4  success True  (80s)
+episode 35: max reward 4/4  success True  (82s)
+episode 36: max reward 2/4  success False  (85s)
+episode 37: max reward 2/4  success False  (88s)
+episode 38: max reward 4/4  success True  (90s)
+episode 39: max reward 4/4  success True  (92s)
+episode 40: max reward 2/4  success False  (95s)
+episode 41: max reward 4/4  success True  (97s)
+episode 42: max reward 4/4  success True  (99s)
+episode 43: max reward 4/4  success True  (101s)
+episode 44: max reward 4/4  success True  (103s)
+episode 45: max reward 1/4  success False  (106s)
+episode 46: max reward 4/4  success True  (108s)
+episode 47: max reward 4/4  success True  (110s)
+episode 48: max reward 4/4  success True  (112s)
+episode 49: max reward 4/4  success True  (114s)
+videos: runs/aloha/lerobot-act-yolo26n-80000st-s1000/eval_rollouts_80000.gif, runs/aloha/lerobot-act-yolo26n-80000st-s1000/eval_rollouts_80000.mp4
+[step 80000] SUCCESS RATE 72.0%  mean max reward 3.30/4
+all outputs in runs/aloha/lerobot-act-yolo26n-80000st-s1000

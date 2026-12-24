@@ -1,0 +1,125 @@
+# Experiment log
+
+Newest first. Success is the simulator's own `is_success` flag. Intervals are 95% Wilson. Test episodes use seeds 1000 upward, so every model
+gets the same starting positions. Settings, logs and
+per-episode scores are in [`results/runs`](../results/runs).
+
+![Success during training](figures/learning_curves.svg)
+
+## 4. LeRobot's ACT with YOLO26n instead of ResNet18, 80,000 steps
+
+**Status: finished** (23 to 24 December 2026; 6 h 51 min for training and the four 50-episode tests).
+
+**Question:** with everything else as in LeRobot's published ACT, how does a YOLO26n encoder compare with their ResNet18?
+
+| | |
+|---|---|
+| Command | `./run.sh lerobot-train` |
+| Records | [`results/runs/lerobot-act-yolo26n-80k`](../results/runs/lerobot-act-yolo26n-80k) |
+| Same as published | LeRobot's ACT code (0.4.4), 480x640 images, 50 demos, batch 8, AdamW at 1e-5, dropout 0.1, seed 1000, 80,000 steps, 100 actions executed per look |
+| Different | YOLO26n backbone and neck (its stride-32 map) in place of ResNet18; images scaled 0 to 1 instead of ImageNet normalisation; Apple M6 and PyTorch 2.15 instead of an A100 |
+| Size | 42.6M parameters, of which YOLO26n is 2.3M |
+
+**Main measure, fixed in advance:** success of the 80,000-step model on seeds 1000 to 1499, against 415/500 for the published model. The 50-episode
+tests at 20k, 40k and 60k are for watching progress only.
+
+| Step | Success | 95% interval | Mean max reward (of 4) |
+|---|---|---|---|
+| 20,000 | 26/50 (52%) | 39% to 65% | 2.88 |
+| 40,000 | 33/50 (66%) | 52% to 78% | 3.16 |
+| 60,000 | 35/50 (70%) | 56% to 81% | 3.28 |
+| 80,000 | 36/50 (72%) | 58% to 83% | 3.30 |
+
+**Main result: 337/500 (67.4%, interval 63% to 71%).** Repeat with
+`./run.sh lerobot-benchmark runs/aloha/lerobot-act-yolo26n-80000st-s1000/ckpt_80000`.
+
+| Same 500 seeds | Success | Only this run succeeds | Only the other succeeds | Exact paired p |
+|---|---|---|---|---|
+| Published ACT (ResNet18) | 415/500 (83.0%) | 42 | 120 | < 0.001 |
+| Run 3 (this repo's policy, YOLO26n, 192x256) | 372/500 (74.4%) | 87 | 122 | 0.018 |
+
+The published model is clearly better. This run also scored below run 3, so LeRobot's setup with larger images did not improve on our own policy.
+The p-values cover the test episodes only, not the variation between training seeds.
+
+**Failures:** of 163, the robot never lifted the cube in 86 and lifted it without completing the handover in 77. Run 3 had 85 and 43, so the
+extra failures are in the handover, not the grasp.
+
+**Not known:** why it is lower. Untested possibilities are the single stride-32 YOLO map, the 1e-5 learning rate for the YOLO weights, frozen
+BatchNorm, and training differences between this Mac and an A100.
+
+**Test setup check:** LeRobot's published weights, run in our simulator, scored 39/50 on seeds 1000 to 1049. Their own report has 38/50.
+
+**Limits:** one seed, and the ResNet18 model was trained by LeRobot on other hardware. A strict encoder claim needs
+a ResNet18 trained here with the same script (`ENCODERS=resnet18 ./run.sh lerobot-train`).
+
+## 3. YOLO26n on cube transfer, 100,000 steps
+
+**Status: finished** (23 December 2026; 2 h 28 min for training and the three 50-episode tests).
+
+**Question:** how well does a YOLO26n policy do on cube transfer when properly trained?
+
+| | |
+|---|---|
+| Command | `./run.sh full` |
+| Records | [`results/runs/yolo26n-100k`](../results/runs/yolo26n-100k) |
+| Machine | Apple M6, 16 GB, macOS 27.2.1, about 0.08 s per training step |
+| Data | `lerobot/aloha_sim_transfer_cube_human`, all 50 demos |
+| Settings | ACT head, batch 8, seed 0, CVAE padding mask on; the rest as in [MODEL.md](MODEL.md) |
+| Checkpoints | every 5,000 steps |
+
+| Step | Success | 95% interval | Mean max reward (of 4) |
+|---|---|---|---|
+| 25,000 | 31/50 (62%) | 48% to 74% | 2.84 |
+| 50,000 | 30/50 (60%) | 46% to 72% | 2.84 |
+| 100,000 | 35/50 (70%) | 56% to 81% | 3.08 |
+
+**Main result: 372/500 (74.4%, interval 70% to 78%)** for the final model on seeds 1000 to 1499. Repeat with
+`./run.sh benchmark runs/aloha/<run>/model`.
+
+| Same 500 seeds | Success | 95% interval |
+|---|---|---|
+| LeRobot's published ACT, 80,000 steps ([model card](https://huggingface.co/lerobot/act_aloha_sim_transfer_cube_human)) | 415/500 (83.0%) | 79% to 86% |
+| This run | 372/500 (74.4%) | 70% to 78% |
+
+Both succeed on 324 seeds, only ours on 48, only theirs on 91. A difference that lopsided is very unlikely to be chance, so the published ACT
+is better here. Its score is as reported by LeRobot, not rerun on this machine.
+
+**Failures:** of 128, the robot never lifted the cube in 85 and lifted it without completing the handover in 43. Grasping is the main weakness.
+Low image resolution was a suspected cause; run 4 used larger images, changed other things too, and had just as many grasp failures.
+
+**Limits:** one training seed. The published model also differs in size, image resolution and training settings, so the gap between the two scores
+does not measure the effect of YOLO alone. If the best of several checkpoints is reported, say so, and retest it on new seeds.
+
+## 2. Pilot: YOLO11n and ResNet18 on cube transfer, 5,000 steps
+
+**Status: finished** (7 December 2026, Apple M2 8 GB). Repeat with `./run.sh pilot`. Records:
+[YOLO11n](../results/runs/pilot-yolo11n-5k), [ResNet18](../results/runs/pilot-resnet18-5k).
+
+| Encoder | Success | 95% interval | Mean max reward | Policy size | Training time |
+|---|---|---|---|---|---|
+| YOLO11n | 4/10 | 17% to 69% | 2.0 | 13.4M | 627 s |
+| ResNet18 | 2/10 | 6% to 51% | 0.9 | 22.5M | 940 s |
+
+**Shows:** the pipeline works end to end, and the YOLO policy is smaller and trains faster.
+**Does not show:** that YOLO is better. The intervals overlap heavily, with one seed and 10 episodes each.
+**Note:** the CVAE padding mask was off, so these runs are not directly comparable with run 3.
+
+## 1. Toy reaching task with the flow head, 800 steps
+
+**Status: finished, did not work** (7 December 2026). Random-weight YOLO11n; the policy must move to a named coloured square.
+[Records](../results/runs/toy-flow-yolo11n).
+
+Final error was about 0.23 of the image width, against 0.41 for not moving at all. Success was 3% to 4% when predicting the path once and 0 of 32
+when run step by step. The policy learned something but did not solve the task. The cause has not been investigated; random weights and the short
+run are possible reasons.
+
+## Planned
+
+1. Train the ResNet18 control for run 4 with the same script.
+2. Repeat the main runs with more training seeds.
+3. A second task: peg insertion.
+
+## Adding an entry
+
+State the question before the run. Then record the command, folder, machine, seed and settings, the result with its interval, and what it does not
+show. Keep runs that fail.

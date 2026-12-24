@@ -1,8 +1,14 @@
+# environments and downloads
 .venv/
-__pycache__/
-.DS_Store
+.venv-ref/
+.venv-tools/
 benchmarks/data/
 *.pt
-runs/**/model/
-runs/aloha_smoke/
-runs/*.log
+# outputs of your own runs (published ones are in results/runs)
+/runs/
+/hf_export/
+# local notes
+/private/
+__pycache__/
+.pytest_cache/
+.DS_Store

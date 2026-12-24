@@ -1,0 +1,275 @@
+{
+ "task": "transfer",
+ "episodes": 50,
+ "successes": 39,
+ "success_rate": 0.78,
+ "ci95": [
+  0.6476,
+  0.8725
+ ],
+ "first_50": 39,
+ "published_act_same_seeds": {
+  "source": "https://huggingface.co/lerobot/act_aloha_sim_transfer_cube_human/resolve/main/eval_info.json",
+  "episodes": 50,
+  "successes": 38,
+  "ci95": [
+   0.6259,
+   0.857
+  ],
+  "both": 36,
+  "only_ours": 3,
+  "only_theirs": 2
+ },
+ "per_episode": [
+  {
+   "seed": 1000,
+   "success": false,
+   "max_reward": 1.0
+  },
+  {
+   "seed": 1001,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1002,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1003,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1004,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1005,
+   "success": false,
+   "max_reward": 1.0
+  },
+  {
+   "seed": 1006,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1007,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1008,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1009,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1010,
+   "success": false,
+   "max_reward": 1.0
+  },
+  {
+   "seed": 1011,
+   "success": false,
+   "max_reward": 2.0
+  },
+  {
+   "seed": 1012,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1013,
+   "success": false,
+   "max_reward": 1.0
+  },
+  {
+   "seed": 1014,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1015,
+   "success": false,
+   "max_reward": 2.0
+  },
+  {
+   "seed": 1016,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1017,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1018,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1019,
+   "success": false,
+   "max_reward": 2.0
+  },
+  {
+   "seed": 1020,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1021,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1022,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1023,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1024,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1025,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1026,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1027,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1028,
+   "success": false,
+   "max_reward": 1.0
+  },
+  {
+   "seed": 1029,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1030,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1031,
+   "success": false,
+   "max_reward": 1.0
+  },
+  {
+   "seed": 1032,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1033,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1034,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1035,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1036,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1037,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1038,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1039,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1040,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1041,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1042,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1043,
+   "success": false,
+   "max_reward": 2.0
+  },
+  {
+   "seed": 1044,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1045,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1046,
+   "success": false,
+   "max_reward": 2.0
+  },
+  {
+   "seed": 1047,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1048,
+   "success": true,
+   "max_reward": 4.0
+  },
+  {
+   "seed": 1049,
+   "success": true,
+   "max_reward": 4.0
+  }
+ ]
+}
