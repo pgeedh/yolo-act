@@ -69,7 +69,7 @@ episodes in the handover itself (77 against 36).
 - How much results vary between training runs. Each of our models was trained once.
 - Anything about real robots. This is simulation only.
 
-Every run, including the ones that failed, is in the [experiment log](docs/EXPERIMENTS.md).
+Every cube transfer run, including changes that didn't help, is in the [experiment log](docs/EXPERIMENTS.md).
 
 ## Quick start
 

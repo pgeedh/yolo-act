@@ -141,22 +141,8 @@ does not measure the effect of YOLO alone. If the best of several checkpoints is
 **Note:** the CVAE padding mask was off, so these runs are not directly comparable with run 3. Training times are from a different
 machine than the later runs.
 
-## 1. Toy reaching task with the flow head, 800 steps
-
-**Status: finished, did not work** (7 December 2026). Random-weight YOLO11n; the policy must move to a named coloured square.
-[Records](../results/runs/toy-flow-yolo11n).
-
-Final error was about 0.23 of the image width, against 0.41 for not moving at all. Success was 3% to 4% when predicting the path once and 0 of 32
-when run step by step. The policy learned something but did not solve the task. The cause has not been investigated; random weights and the short
-run are possible reasons.
-
 ## Planned
 
-1. Train the ResNet18 control for run 4 with the same script.
-2. Repeat the main runs with more training seeds.
-3. A second task: peg insertion.
-
-## Adding an entry
-
-State the question before the run. Then record the command, folder, machine, seed and settings, the result with its interval, and what it does not
-show. Keep runs that fail.
+1. Train the ResNet18 comparison for run 4 with the same script.
+2. Try YOLO26n's segmentation weights in place of the detection weights.
+3. Repeat the main runs with more training seeds.

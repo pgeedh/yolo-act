@@ -57,4 +57,4 @@ So this is an ACT-style policy, not a port of ACT.
 
 - `freeze_bn` applies only to pretrained encoders. A pretrained against random-weights comparison would therefore change two things at once. Fix
   this before running one.
-- The flow-matching head (`--head flow`) exists but failed the toy task (see [EXPERIMENTS.md](EXPERIMENTS.md)).
+- The flow-matching head (`--head flow`) is experimental and has not been trained on cube transfer.
