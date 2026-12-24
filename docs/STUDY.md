@@ -86,7 +86,7 @@ negative result. If E4 >= E3 by a clear margin, proceed to benchmarks 2 and 3.
 - Results table + CIs, plus raw per-seed logs, released on Hugging Face with a model/dataset card.
 - Honest limitations: sim-only, small tasks, one codebase, short training budgets.
 
-## 7. Compute and timeline (M2, 8 GB RAM, MPS)
+## 7. Compute and timeline
 - PushT: small enough locally; expect hours per run, so 6 encoders x 5 seeds x 2 heads is the bottleneck.
   Likely needs a rented GPU or a trimmed grid (drop E5/E6 until the gate passes).
 - Week 1: install LeRobot + gym-pusht; reproduce reference ACT/DP on E2 to validate the pipeline.

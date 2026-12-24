@@ -128,7 +128,7 @@ does not measure the effect of YOLO alone. If the best of several checkpoints is
 
 ## 2. Pilot: YOLO11n and ResNet18 on cube transfer, 5,000 steps
 
-**Status: finished** (7 December 2026, Apple M2 8 GB). Repeat with `./run.sh pilot`. Records:
+**Status: finished** (7 December 2026). Repeat with `./run.sh pilot`. Records:
 [YOLO11n](../results/runs/pilot-yolo11n-5k), [ResNet18](../results/runs/pilot-resnet18-5k).
 
 | Encoder | Success | 95% interval | Mean max reward | Policy size | Training time |
@@ -138,7 +138,8 @@ does not measure the effect of YOLO alone. If the best of several checkpoints is
 
 **Shows:** the pipeline works end to end, and the YOLO policy is smaller and trains faster.
 **Does not show:** that YOLO is better. The intervals overlap heavily, with one seed and 10 episodes each.
-**Note:** the CVAE padding mask was off, so these runs are not directly comparable with run 3.
+**Note:** the CVAE padding mask was off, so these runs are not directly comparable with run 3. Training times are from a different
+machine than the later runs.
 
 ## 1. Toy reaching task with the flow head, 800 steps
 

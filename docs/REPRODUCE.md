@@ -1,7 +1,7 @@
 # Reproducing the experiments
 
-The commands are in the [README](../README.md); this page covers what they do. The YOLO26n runs used an Apple M6 (16 GB), and
-the early pilot an Apple M2 (8 GB), both with PyTorch's MPS backend. Linux is supported by the scripts but has not been tested.
+The commands are in the [README](../README.md); this page covers what they do. The YOLO26n runs used an Apple M6 (16 GB)
+with PyTorch's MPS backend. Linux is supported by the scripts but has not been tested.
 
 ## 1. Setup
 `./run.sh setup` installs Python 3.11 and the pinned packages from `requirements.txt` into `.venv`, using `uv`. If `uv` is not installed, it
