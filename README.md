@@ -7,12 +7,10 @@
 [![gym-aloha](https://img.shields.io/badge/Simulator-gym--aloha-4B5563)](https://github.com/huggingface/gym-aloha)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![Weights on Hugging Face](https://img.shields.io/badge/Weights-Hugging%20Face-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/PruthviGeedh/yolo-act-aloha-transfer)
+[![Dataset on Hugging Face](https://img.shields.io/badge/Dataset-Hugging%20Face-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/datasets/lerobot/aloha_sim_transfer_cube_human)
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-2EA44F)](LICENSE)
 
 **A pretrained YOLO, retrained to control two robot arms.**
-
-YOLO is built to find objects in images. This project removes its detection head, connects the rest to a small transformer, and trains the
-result to copy human demonstrations. The robot sees one camera image and its own joint positions, and predicts the next 100 joint commands.
 
 Built on [Ultralytics YOLO26](https://github.com/ultralytics/ultralytics):
 
@@ -24,6 +22,15 @@ Built on [Ultralytics YOLO26](https://github.com/ultralytics/ultralytics):
 ![Three successful cube handovers in simulation](docs/figures/handover.gif)
 
 *The first three successful test episodes of the YOLO26n policy. Over 500 test episodes it succeeds in 74%.*
+
+## About
+
+YOLO is built to find objects in images. This project asks whether what it learned there also helps a robot decide how to move. It removes YOLO's
+detection head, connects the rest to a small transformer, and trains the result to copy human demonstrations. The robot sees one camera image and
+its own joint positions, and predicts the next 100 joint commands.
+
+The repo has the model, the training and test code, trained weights, and a comparison with published robot policies on the same task. It is a
+research project in simulation, and it reports what did not work as well as what did.
 
 ## Results
 
@@ -96,6 +103,15 @@ short training, expect the robot to fail often. Results go to a new folder in `r
 An interrupted training or benchmark continues when you run the same command again. The `lerobot` commands need another 18 GB of disk.
 
 More commands: `./run.sh help`. What will and won't match exactly on your machine: [docs/REPRODUCE.md](docs/REPRODUCE.md).
+
+## Dataset
+
+The demonstrations are hosted by LeRobot on Hugging Face. `run.sh` downloads and prepares them for you.
+
+| Dataset | Task | Demonstrations | Used for |
+|---|---|---|---|
+| [lerobot/aloha_sim_transfer_cube_human](https://huggingface.co/datasets/lerobot/aloha_sim_transfer_cube_human) | cube handover | 50 by humans, 400 steps each | all cube handover results above |
+| [lerobot/aloha_sim_insertion_human](https://huggingface.co/datasets/lerobot/aloha_sim_insertion_human) | peg insertion | 50 by humans, 500 steps each | optional (`TASK=insertion`), no results yet |
 
 ## Trained weights
 
