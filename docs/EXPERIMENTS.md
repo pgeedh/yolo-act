@@ -6,6 +6,22 @@ per-episode scores are in [`results/runs`](../results/runs).
 
 ![Success during training](figures/learning_curves.svg)
 
+## 6. Segmentation weights instead of detection weights, 100,000 steps
+
+**Status: running** (started 28 December 2026).
+
+**Question:** does starting from YOLO26n weights trained for segmentation, rather than detection, help the robot pick up the cube? Suggested by
+Glenn Jocher of Ultralytics in [this discussion](https://github.com/ultralytics/ultralytics/discussions/27941).
+
+**Only change from run 3:** the YOLO backbone and neck start from `yolo26n-seg.pt` instead of `yolo26n.pt`. The segmentation head is removed, so
+the policy has the same layers and size (13.48M parameters). P3 is pooled to 8x8 as in run 3. Seed, data and training settings are the same.
+Command: `ENCODERS=yolo26n-seg.pt ./run.sh full`.
+
+**Measures, fixed in advance:** on seeds 1000 to 1499 with the final model, first the lift rate (reward of 2 or more; run 3: 415/500), then the
+success rate (run 3: 372/500), each compared seed by seed.
+
+**Limits:** one training seed each, so a small difference could come from the training run rather than the change.
+
 ## 5. Finer P3 features, 100,000 steps
 
 **Status: finished, did not help** (24 December 2026; 3 h 10 min for training and the three 50-episode tests).
@@ -144,5 +160,4 @@ machine than the later runs.
 ## Planned
 
 1. Train the ResNet18 comparison for run 4 with the same script.
-2. Try YOLO26n's segmentation weights in place of the detection weights.
-3. Repeat the main runs with more training seeds.
+2. Repeat the main runs with more training seeds.
