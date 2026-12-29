@@ -8,7 +8,8 @@ per-episode scores are in [`results/runs`](../results/runs).
 
 ## 7. Fused map from the segmentation branch, 100,000 steps
 
-**Status: running** (started 29 December 2026).
+**Status: finished, no clear effect** (29 December 2026).
+Records: [`results/runs/yolo26n-seg-fuse-100k`](../results/runs/yolo26n-seg-fuse-100k).
 
 **Question:** YOLO26's mask branch adds P4 and P5 to P3 and passes the sum through one convolution (`Proto26.feat_fuse`) before it makes mask
 prototypes. Does that map help the robot pick up the cube more than plain P3? Suggested by Glenn Jocher of Ultralytics in
@@ -21,11 +22,31 @@ parameters. Command: `ENCODERS=yolo26n-seg.pt SEG_FUSE=1 ./run.sh full`.
 **Measures, fixed in advance:** on seeds 1000 to 1499 with the final model, first the lift rate (reward of 2 or more), then the success rate,
 each compared seed by seed with run 6. Run 3 (415/500 and 372/500) is a second reference, but it differs in the starting weights too.
 
-**Limits:** one training seed each, so a small difference could come from the training run rather than the change.
+| Same 500 seeds | Run 6 (plain P3) | This run (fused map) | Only run 6 | Only this run | Exact paired p |
+|---|---|---|---|---|---|
+| Lifted the cube | 356/500 (71.2%) | 355/500 (71.0%) | 67 | 66 | 1.0 |
+| **Success** | 292/500 (58.4%) | **303/500 (60.6%, interval 56% to 65%)** | 61 | 72 | 0.39 |
+
+**Result:** the fused map did not change lifting. Success was 2.2 points higher, which is within test noise. Run 3, from the detection weights, is
+still well ahead (415 lifts and 372 successes, both p < 0.001).
+
+**Failures:** of 197, the robot never lifted the cube in 145 and lifted it without completing the handover in 52. Run 6 had 144 and 64.
+
+| Step | Success, run 6 | Success, this run | Lifted, run 6 | Lifted, this run |
+|---|---|---|---|---|
+| 25,000 | 25/50 | 30/50 | 35/50 | 33/50 |
+| 50,000 | 25/50 | 30/50 | 34/50 | 32/50 |
+| 100,000 | 28/50 | 31/50 | 31/50 | 33/50 |
+
+**Interruption:** training stopped at step 46,400 and continued from the checkpoint at 45,000, so the order of training batches after that point
+differs from run 6. The Mac was also running other jobs, so the recorded training time is not comparable with the other runs.
+
+**Limits:** one training seed each. The fused map was tried only in place of P3, at 8x8, and not with the detection weights, which have no mask branch.
 
 ## 6. Segmentation weights instead of detection weights, 100,000 steps
 
-**Status: running** (started 28 December 2026).
+**Status: finished, clearly worse** (28 to 29 December 2026; 2 h 42 min for training and the three 50-episode tests).
+Records: [`results/runs/yolo26n-seg-100k`](../results/runs/yolo26n-seg-100k).
 
 **Question:** does starting from YOLO26n weights trained for segmentation, rather than detection, help the robot pick up the cube? Suggested by
 Glenn Jocher of Ultralytics in [this discussion](https://github.com/ultralytics/ultralytics/discussions/27941).
@@ -37,7 +58,23 @@ Command: `ENCODERS=yolo26n-seg.pt ./run.sh full`.
 **Measures, fixed in advance:** on seeds 1000 to 1499 with the final model, first the lift rate (reward of 2 or more; run 3: 415/500), then the
 success rate (run 3: 372/500), each compared seed by seed.
 
-**Limits:** one training seed each, so a small difference could come from the training run rather than the change.
+| Same 500 seeds | Run 3 (detection) | This run (segmentation) | Only run 3 | Only this run | Exact paired p |
+|---|---|---|---|---|---|
+| Lifted the cube | 415/500 (83.0%) | 356/500 (71.2%) | 93 | 34 | < 0.001 |
+| **Success** | 372/500 (74.4%) | **292/500 (58.4%, interval 54% to 63%)** | 116 | 36 | < 0.001 |
+
+**Result:** the policy that started from segmentation weights lifted the cube less often and completed fewer handovers. Both gaps are far larger
+than test noise.
+
+**Failures:** of 208, the robot never lifted the cube in 144 and lifted it without completing the handover in 64. Run 3 had 85 and 43.
+
+| Step | Success, run 3 | Success, this run | Lifted, run 3 | Lifted, this run |
+|---|---|---|---|---|
+| 25,000 | 31/50 | 25/50 | 34/50 | 35/50 |
+| 50,000 | 30/50 | 25/50 | 37/50 | 34/50 |
+| 100,000 | 35/50 | 28/50 | 38/50 | 31/50 |
+
+**Limits:** one training seed each. The p-values cover the test episodes only, so part of the gap could come from variation between training runs.
 
 ## 5. Finer P3 features, 100,000 steps
 
@@ -71,7 +108,7 @@ and the p-values do not cover variation between training runs, so it does not sh
 
 The lead at 50,000 steps did not last. The 50-episode tests are too small to rank the two models.
 
-**Not tested:** other P3 grids, such as the full 24x32; larger input images with this grid; other pretrained weights, such as segmentation.
+**Not tested:** other P3 grids, such as the full 24x32; larger input images with this grid; other pretrained weights (run 6 tries segmentation).
 
 **Limits:** one training seed each, so a small difference could come from the training run rather than the change.
 

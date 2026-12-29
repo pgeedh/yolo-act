@@ -63,6 +63,8 @@ episodes in the handover itself (77 against 36).
 - Putting YOLO26n into LeRobot's own ACT, at higher image resolution, did not help: 67.4%.
 - Keeping more detail from YOLO's finest feature map, [suggested by Ultralytics' founder](https://github.com/ultralytics/ultralytics/discussions/27941),
   did not help the robot lift the cube: 402 lifts in 500 episodes against 415, and 70.0% success against 74.4%.
+- Starting from YOLO26n's segmentation weights instead of its detection weights did clearly worse: 58.4%. Feeding the policy the fused map from
+  YOLO's mask branch made no clear difference: 60.6%.
 
 **What it does not show**
 - Whether YOLO is a better or worse encoder than ResNet18. That needs a ResNet18 model trained here with the same script, which has not been run.
