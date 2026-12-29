@@ -6,6 +6,23 @@ per-episode scores are in [`results/runs`](../results/runs).
 
 ![Success during training](figures/learning_curves.svg)
 
+## 7. Fused map from the segmentation branch, 100,000 steps
+
+**Status: running** (started 29 December 2026).
+
+**Question:** YOLO26's mask branch adds P4 and P5 to P3 and passes the sum through one convolution (`Proto26.feat_fuse`) before it makes mask
+prototypes. Does that map help the robot pick up the cube more than plain P3? Suggested by Glenn Jocher of Ultralytics in
+[this discussion](https://github.com/ultralytics/ultralytics/discussions/27941).
+
+**Only change from run 6:** the fused map replaces P3. It has the same shape (64 channels, 24x32) and is pooled to 8x8 as before, so the policy
+still gets 84 visual tokens. P4, P5, weights, seed, data and training settings are the same. The three extra convolutions add 62 thousand
+parameters. Command: `ENCODERS=yolo26n-seg.pt SEG_FUSE=1 ./run.sh full`.
+
+**Measures, fixed in advance:** on seeds 1000 to 1499 with the final model, first the lift rate (reward of 2 or more), then the success rate,
+each compared seed by seed with run 6. Run 3 (415/500 and 372/500) is a second reference, but it differs in the starting weights too.
+
+**Limits:** one training seed each, so a small difference could come from the training run rather than the change.
+
 ## 6. Segmentation weights instead of detection weights, 100,000 steps
 
 **Status: running** (started 28 December 2026).

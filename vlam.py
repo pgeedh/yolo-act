@@ -46,6 +46,7 @@ class VLAMConfig:
     freeze_encoder: bool = False
     freeze_bn: bool = True           # keep BatchNorm statistics fixed (good for small batches)
     pool: tuple = (8, 4, 2)          # grid per scale (P3, P4, P5): p means p x p, (rows, columns) also works; 84 tokens
+    seg_fuse: bool = False           # YOLO26 segmentation weights only: replace P3 with the map the mask branch fuses from P3, P4 and P5
     num_cams: int = 1
     image_size: int = 224            # square size, multiple of 32
     image_hw: tuple | None = None    # (H, W), both multiples of 32; overrides image_size for non-square cameras
@@ -87,6 +88,12 @@ class YOLOEncoder(nn.Module):
         self.layers = nn.ModuleList(list(det.model)[:-1])
         self.save = set(det.save)
         self.out_idx = list(det.model[-1].f)  # e.g. [16, 19, 22] for yolo11
+        self.refine = self.fuse = None
+        if cfg.seg_fuse:  # the two Proto26 layers that run before mask prototypes are made
+            proto = getattr(det.model[-1], "proto", None)
+            if not hasattr(proto, "feat_fuse"):
+                raise ValueError(f"seg_fuse needs YOLO26 segmentation weights such as yolo26n-seg.pt, not {cfg.encoder}")
+            self.refine, self.fuse = proto.feat_refine, proto.feat_fuse
         self.freeze_bn = cfg.freeze_bn and cfg.pretrained_encoder  # frozen BN needs real running stats
         for p in self.parameters():
             p.requires_grad_(not cfg.freeze_encoder)
@@ -102,7 +109,13 @@ class YOLOEncoder(nn.Module):
                 x = y[m.f] if isinstance(m.f, int) else [x if j == -1 else y[j] for j in m.f]
             x = m(x)
             y.append(x if m.i in self.save else None)
-        return [y[i] for i in self.out_idx]
+        feats = [y[i] for i in self.out_idx]
+        if self.fuse is not None:  # same steps as Proto26.forward in ultralytics, up to feat_fuse
+            p3 = feats[0]
+            for i, conv in enumerate(self.refine):
+                p3 = p3 + F.interpolate(conv(feats[i + 1]), scale_factor=2 ** (i + 1), mode="nearest")
+            feats[0] = self.fuse(p3)
+        return feats
 
     def forward(self, x):
         return self.features(x)

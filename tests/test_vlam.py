@@ -16,8 +16,8 @@ def test_selftest(head, encoder, readout):
     vlam.cmd_selftest(types.SimpleNamespace(encoder=encoder, pretrained=False, head=head, readout=readout))
 
 
-def _small(head, **kw):
-    cfg = vlam.VLAMConfig(encoder="yolo11n.pt", pretrained_encoder=False, head=head, horizon=4, state_dim=2,
+def _small(head, encoder="yolo11n.pt", **kw):
+    cfg = vlam.VLAMConfig(encoder=encoder, pretrained_encoder=False, head=head, horizon=4, state_dim=2,
                           action_dim=2, dec_layers=1, ctx_layers=1, image_hw=(64, 96), **kw)
     return vlam.VLAMPolicy(cfg)
 
@@ -49,3 +49,28 @@ def test_finer_p3_grid_survives_save_and_load(tmp_path):
     assert m.vision(x[0]).shape[1] == 4 * 6 + 2 * 2 + 1
     m.save_pretrained(tmp_path)
     assert torch.allclose(m.predict(*x), vlam.VLAMPolicy.from_pretrained(str(tmp_path)).eval().predict(*x))
+
+
+def test_seg_fuse_matches_ultralytics_and_survives_save_and_load(tmp_path):
+    from ultralytics import YOLO
+    m = _small("act", encoder="yolo26n-seg.yaml", seg_fuse=True).eval()
+    x = torch.rand(1, 3, 64, 96)
+    ref = YOLO("yolo26n-seg.yaml").model.eval()  # a full model given the same weights, read at Proto26.feat_fuse
+    enc = m.vision.enc
+    for a, b in zip(ref.model, enc.layers):
+        a.load_state_dict(b.state_dict())
+    ref.model[-1].proto.feat_refine.load_state_dict(enc.refine.state_dict())
+    ref.model[-1].proto.feat_fuse.load_state_dict(enc.fuse.state_dict())
+    seen = []
+    ref.model[-1].proto.feat_fuse.register_forward_hook(lambda mod, i, o: seen.append(o))
+    with torch.no_grad():
+        ref(x)
+        assert torch.allclose(seen[0], enc(x)[0], atol=1e-5)
+    s = (x[None], ["go"], torch.zeros(1, 2))
+    m.save_pretrained(tmp_path)
+    assert torch.allclose(m.predict(*s), vlam.VLAMPolicy.from_pretrained(str(tmp_path)).eval().predict(*s))
+
+
+def test_seg_fuse_rejects_detection_weights():
+    with pytest.raises(ValueError):
+        _small("act", seg_fuse=True)
